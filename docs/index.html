@@ -7,27 +7,21 @@
 <meta name="description" content="Akram Bouznad : un jumeau numérique du réseau routier québécois, la valeur du camionnage entre les provinces, et deux formations intensives en IA, l'une pour construire avec des modèles, l'autre pour les faire tourner en local.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,300..600;1,300..600&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..500&display=swap">
 <style>
-/* La vitrine : quatre onglets, un par projet. Charte « Quiet Light indigo ».
-   Couleurs fixes de la charte : la recherche prend l'orange (série 2), la classe IA l'indigo (série 1),
-   la classe Inférence la sarcelle (série 3). */
+/* La vitrine : trois onglets, un par projet. Identité « Route de nuit », la même que la page d'accueil et les classes :
+   graphite bleuté, ambre, courbes de niveau ; Newsreader (titres), Hanken Grotesk en poids fins (texte),
+   IBM Plex Mono (étiquettes, chiffres). Sombre seulement.
+   Couleurs validées pour les daltoniens : la recherche prend le bleu (série 3), la classe Applied AI l'ambre (série 1),
+   la classe AI Inference la sarcelle (série 2). */
 :root {
-  --fond: #F5F5F5; --surface: #FFFFFF; --texte: #333333; --secondaire: #6B6B7E; --filet: #D9D9E3;
-  --accent: #4F4FC4; --recherche: #C0702A; --ia: #4F4FC4; --inference: #008B7E;
-  --police-texte: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --fond: #232830; --surface: #2A3039; --relief: #323944; --texte: #ECE7DD; --secondaire: #AAB2BE; --discret: #959EAC;
+  --filet: #3B4350; --filet-fort: #4E5866; --signature: #EDBA5C; --accent: #EDBA5C; --sur-marque: #1B1F26;
+  --recherche: #5E8FE6; --ia: #CB9027; --inference: #2FAE9D;
+  --police-titre: "Newsreader", Georgia, "Times New Roman", serif;
+  --police-texte: "Hanken Grotesk", "Segoe UI", system-ui, sans-serif;
   --police-code: "IBM Plex Mono", ui-monospace, Consolas, monospace;
-  color-scheme: light;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --fond: #1C1C24; --surface: #262632; --texte: #E6E6EE; --secondaire: #A3A3B5; --filet: #3A3A4A;
-    --accent: #9C9CF2; --recherche: #C47A38; --ia: #7C7CE8; --inference: #2FA898; color-scheme: dark;
-  }
-}
-:root[data-theme="dark"] {
-  --fond: #1C1C24; --surface: #262632; --texte: #E6E6EE; --secondaire: #A3A3B5; --filet: #3A3A4A;
-  --accent: #9C9CF2; --recherche: #C47A38; --ia: #7C7CE8; --inference: #2FA898; color-scheme: dark;
+  color-scheme: dark;
 }
 
 /* Deux langues dans la même page : on cache celle qui n'est pas choisie.
@@ -35,125 +29,161 @@
 :root[data-langue="fr"] [data-l="en"], :root[data-langue="en"] [data-l="fr"] { display: none !important; }
 
 * { box-sizing: border-box; }
-body { margin: 0; background: var(--fond); color: var(--texte); font-family: var(--police-texte); font-size: 17px; line-height: 1.6; }
+body {
+  margin: 0; background: var(--fond); color: var(--texte); font-family: var(--police-texte); font-weight: 300;
+  font-size: 17px; line-height: 1.7; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+}
+::selection { background: color-mix(in oklab, var(--signature) 35%, transparent); }
 .vitrine {
-  max-width: 1080px; margin: 0 auto; display: grid; gap: 28px;
-  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 28px 64px;
+  max-width: 1080px; margin: 0 auto; display: grid; gap: 34px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 22px 76px;
 }
 .vitrine > * { min-width: 0; }
-h1, h2, h3 { margin: 0; line-height: 1.12; text-wrap: balance; letter-spacing: -0.01em; }
-h1 { font-size: clamp(2.4rem, 6vw, 3.6rem); font-weight: 700; }
-h2 { font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 700; }
-h3 { font-size: 1.1rem; font-weight: 700; }
+h1, h2, h3 { margin: 0; text-wrap: balance; font-family: var(--police-titre); font-weight: 400; letter-spacing: -0.01em; }
+h1 { font-size: clamp(3rem, 8vw, 5.2rem); line-height: 1; font-weight: 300; }
+h2 { font-size: clamp(1.7rem, 3.4vw, 2.4rem); line-height: 1.1; font-weight: 300; }
+h3 { font-size: 1.22rem; line-height: 1.25; }
+strong, b { font-weight: 500; }
 p, ul, ol, figure { margin: 0; }
-a { color: var(--accent); text-underline-offset: 3px; }
-a:focus-visible, button:focus-visible, [role="tabpanel"]:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
-.surtitre { font-family: var(--police-code); font-size: 0.82rem; color: var(--secondaire); letter-spacing: 0.02em; }
+a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 3px; text-decoration-color: color-mix(in oklab, var(--accent) 45%, transparent); }
+a:hover { text-decoration-color: var(--accent); }
+a:focus-visible, button:focus-visible, [role="tabpanel"]:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.surtitre { font: 400 0.72rem/1.5 var(--police-code); letter-spacing: 0.12em; text-transform: uppercase; color: var(--discret); }
 
-/* L'en-tête */
-.entete { display: grid; gap: 12px; }
-.entete .ligne-haut { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
-.identite { font-size: 1.08rem; color: var(--secondaire); max-width: 70ch; }
-.presentation { font-size: 1.15rem; max-width: 66ch; }
-.liens-perso { display: flex; flex-wrap: wrap; gap: 8px 18px; font-weight: 600; }
-.langues { display: inline-flex; border: 1px solid var(--filet); border-radius: 999px; padding: 3px; background: var(--surface); }
-.langues button {
-  font: 600 0.85rem/1 var(--police-code); color: var(--secondaire); background: none; border: 0; border-radius: 999px;
-  padding: 8px 12px; cursor: pointer; min-width: 44px; min-height: 36px;
+/* L'en-tête : la marque et les langues, puis le nom, sur des courbes de niveau discrètes */
+.entete { display: grid; gap: 16px; position: relative; isolation: isolate; }
+.entete::before {
+  content: ""; position: absolute; z-index: -1; top: 62px; right: 0; width: min(560px, 74%); height: 300px;
+  background: var(--signature); opacity: 0.14; pointer-events: none;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 440 230' fill='none' stroke='black' stroke-width='1'%3E%3Cg transform='translate(300 108)'%3E%3Cpath vector-effect='non-scaling-stroke' d='M-150-8C-142-70-62-104 18-98S162-52 156 8 88 108 0 102-158 52-150-8Z'/%3E%3Cpath vector-effect='non-scaling-stroke' transform='rotate(5) scale(.8)' d='M-150-8C-142-70-62-104 18-98S162-52 156 8 88 108 0 102-158 52-150-8Z'/%3E%3Cpath vector-effect='non-scaling-stroke' transform='rotate(10) scale(.61)' d='M-150-8C-142-70-62-104 18-98S162-52 156 8 88 108 0 102-158 52-150-8Z'/%3E%3Cpath vector-effect='non-scaling-stroke' transform='rotate(16) scale(.43)' d='M-150-8C-142-70-62-104 18-98S162-52 156 8 88 108 0 102-158 52-150-8Z'/%3E%3Cpath vector-effect='non-scaling-stroke' transform='rotate(23) scale(.26)' d='M-150-8C-142-70-62-104 18-98S162-52 156 8 88 108 0 102-158 52-150-8Z'/%3E%3Cpath vector-effect='non-scaling-stroke' transform='translate(-232 70) rotate(-8) scale(.5)' d='M-150-8C-142-70-62-104 18-98S162-52 156 8 88 108 0 102-158 52-150-8Z'/%3E%3Cpath vector-effect='non-scaling-stroke' transform='translate(-232 70) rotate(-2) scale(.3)' d='M-150-8C-142-70-62-104 18-98S162-52 156 8 88 108 0 102-158 52-150-8Z'/%3E%3C/g%3E%3C/svg%3E") no-repeat right top / contain; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 440 230' fill='none' stroke='black' stroke-width='1'%3E%3Cg transform='translate(300 108)'%3E%3Cpath vector-effect='non-scaling-stroke' d='M-150-8C-142-70-62-104 18-98S162-52 156 8 88 108 0 102-158 52-150-8Z'/%3E%3Cpath vector-effect='non-scaling-stroke' transform='rotate(5) scale(.8)' d='M-150-8C-142-70-62-104 18-98S162-52 156 8 88 108 0 102-158 52-150-8Z'/%3E%3Cpath vector-effect='non-scaling-stroke' transform='rotate(10) scale(.61)' d='M-150-8C-142-70-62-104 18-98S162-52 156 8 88 108 0 102-158 52-150-8Z'/%3E%3Cpath vector-effect='non-scaling-stroke' transform='rotate(16) scale(.43)' d='M-150-8C-142-70-62-104 18-98S162-52 156 8 88 108 0 102-158 52-150-8Z'/%3E%3Cpath vector-effect='non-scaling-stroke' transform='rotate(23) scale(.26)' d='M-150-8C-142-70-62-104 18-98S162-52 156 8 88 108 0 102-158 52-150-8Z'/%3E%3Cpath vector-effect='non-scaling-stroke' transform='translate(-232 70) rotate(-8) scale(.5)' d='M-150-8C-142-70-62-104 18-98S162-52 156 8 88 108 0 102-158 52-150-8Z'/%3E%3Cpath vector-effect='non-scaling-stroke' transform='translate(-232 70) rotate(-2) scale(.3)' d='M-150-8C-142-70-62-104 18-98S162-52 156 8 88 108 0 102-158 52-150-8Z'/%3E%3C/g%3E%3C/svg%3E") no-repeat right top / contain;
 }
-.langues button[aria-pressed="true"] { background: var(--accent); color: var(--surface); }
+.entete .ligne-haut {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+  padding-bottom: 14px; border-bottom: 1px solid var(--filet); margin-bottom: 26px;
+}
+.signature { display: inline-flex; align-items: center; gap: 10px; color: var(--texte); font: 500 0.78rem/1 var(--police-code); letter-spacing: 0.06em; }
+.signature svg { width: 30px; height: 10px; color: var(--signature); flex: none; }
+.identite { font-size: 1.02rem; color: var(--secondaire); max-width: 70ch; }
+.presentation { font-size: 1.14rem; max-width: 64ch; }
+.liens-perso { display: flex; flex-wrap: wrap; gap: 8px 26px; }
+.liens-perso a { font: 500 0.74rem/1.4 var(--police-code); letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; }
+.liens-perso a:hover { text-decoration: underline; }
+.langues { display: inline-flex; border: 1px solid var(--filet-fort); border-radius: 2px; }
+.langues button {
+  font: 500 0.72rem/1 var(--police-code); letter-spacing: 0.1em; color: var(--secondaire); background: none; border: 0; border-radius: 0;
+  padding: 9px 12px; cursor: pointer; min-width: 44px; min-height: 34px;
+}
+.langues button[aria-pressed="true"] { background: var(--signature); color: var(--sur-marque); }
 
-/* Les onglets */
-.onglets { display: flex; flex-wrap: wrap; gap: 8px; border-bottom: 1px solid var(--filet); padding-bottom: 12px; }
+/* Les onglets : un trait de la couleur du projet sous l'onglet ouvert */
+.onglets { display: flex; flex-wrap: wrap; gap: 0 30px; border-bottom: 1px solid var(--filet); margin-top: 18px; }
 .onglets button {
   --couleur: var(--recherche);
-  display: inline-flex; align-items: center; gap: 9px; min-height: 44px;
-  font: 600 0.98rem/1.2 var(--police-texte); color: var(--texte); background: var(--surface);
-  border: 1px solid var(--filet); border-radius: 999px; padding: 10px 16px; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 10px; min-height: 48px; margin-bottom: -1px;
+  font: 400 1.18rem/1.2 var(--police-titre); color: var(--secondaire); background: none;
+  border: 0; border-bottom: 2px solid transparent; padding: 10px 0; cursor: pointer;
 }
-.onglets button::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--couleur); flex: none; }
-.onglets button[aria-selected="true"] { border-color: var(--couleur); box-shadow: inset 0 0 0 1px var(--couleur); background: color-mix(in oklab, var(--couleur) 10%, var(--surface)); }
+.onglets button::before { content: ""; width: 8px; height: 8px; border-radius: 50%; border: 2px solid var(--couleur); flex: none; }
+.onglets button:hover { color: var(--texte); }
+.onglets button[aria-selected="true"] { color: var(--texte); border-bottom-color: var(--couleur); }
+.onglets button[aria-selected="true"]::before { background: var(--couleur); }
 .onglets button.ia, .panneau.ia { --couleur: var(--ia); }
 .onglets button.inference, .panneau.inference { --couleur: var(--inference); }
 
 /* Un panneau */
-.panneau { --couleur: var(--recherche); display: grid; gap: 22px; }
+.panneau { --couleur: var(--recherche); display: grid; gap: 28px; padding-top: 10px; }
 .panneau > * { min-width: 0; }
 .panneau[hidden] { display: none; }
-.panneau .titre { display: grid; gap: 10px; border-left: 4px solid var(--couleur); padding-left: 16px; }
-.question { font-size: 1.15rem; max-width: 68ch; }
-.faits { display: flex; flex-wrap: wrap; gap: 6px 28px; color: var(--secondaire); }
-.faits b { color: var(--texte); font-size: 1.4rem; font-weight: 700; margin-right: 6px; font-variant-numeric: tabular-nums; }
-.points { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
-.points li { background: var(--surface); border: 1px solid var(--filet); border-radius: 12px; padding: 14px 16px; font-size: 0.97rem; }
-.points b { display: block; margin-bottom: 4px; }
+.panneau .titre { display: grid; gap: 12px; }
+.panneau .titre .surtitre { color: var(--couleur); }
+.question { font-size: 1.12rem; color: var(--secondaire); max-width: 66ch; }
+.faits { display: flex; flex-wrap: wrap; border-top: 1px solid var(--filet); border-bottom: 1px solid var(--filet); }
+.faits > span {
+  display: grid; gap: 4px; padding: 14px 26px 14px 0; margin-right: 26px; border-right: 1px solid var(--filet);
+  font: 400 0.68rem/1.4 var(--police-code); letter-spacing: 0.12em; text-transform: uppercase; color: var(--discret);
+}
+.faits > span:last-child { border-right: none; margin-right: 0; }
+.faits b { font: 300 2.2rem/1 var(--police-titre); letter-spacing: 0; text-transform: none; color: var(--texte); font-variant-numeric: lining-nums; }
+.points { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--filet); border-left: 1px solid var(--filet); }
+.points li { border-right: 1px solid var(--filet); border-bottom: 1px solid var(--filet); padding: 20px 22px; font-size: 0.97rem; color: var(--secondaire); }
+.points b { display: block; margin-bottom: 6px; font: 400 1.14rem/1.3 var(--police-titre); color: var(--texte); }
 .pile { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; padding: 0; }
-.pile li { font: 400 0.8rem/1 var(--police-code); color: var(--secondaire); border: 1px solid var(--filet); border-radius: 6px; padding: 6px 8px; background: var(--surface); }
+.pile li { font: 400 0.72rem/1 var(--police-code); letter-spacing: 0.04em; color: var(--secondaire); border: 1px solid var(--filet); border-radius: 2px; padding: 7px 9px; }
 .actions { display: flex; flex-wrap: wrap; gap: 10px; }
 .bouton {
-  display: inline-flex; align-items: center; min-height: 44px; font: 600 0.95rem/1.2 var(--police-texte);
-  padding: 10px 16px; border-radius: 999px; text-decoration: none; border: 1px solid var(--couleur); color: var(--texte); background: var(--surface);
+  display: inline-flex; align-items: center; min-height: 44px; font: 500 0.72rem/1.2 var(--police-code); letter-spacing: 0.1em; text-transform: uppercase;
+  padding: 12px 16px; border-radius: 2px; text-decoration: none; border: 1px solid var(--filet-fort); color: var(--texte);
 }
-.bouton.principal { background: var(--couleur); color: var(--surface); }
-.bouton:hover { filter: brightness(1.06); }
+.bouton:hover { border-color: var(--couleur); }
+.bouton.principal { background: var(--couleur); border-color: var(--couleur); color: var(--sur-marque); }
+.bouton.principal:hover { filter: brightness(1.08); }
 
 /* Les schémas, en HTML : en ligne sur un écran large, empilés sur un téléphone, toujours lisibles. */
-.schema { display: grid; gap: 14px; background: var(--surface); border: 1px solid var(--filet); border-radius: 12px; padding: 18px; }
+.schema { display: grid; gap: 16px; background: var(--surface); border: 1px solid var(--filet); border-radius: 3px; padding: 22px; }
 .schema > * { min-width: 0; }
-figcaption { color: var(--secondaire); font-size: 0.9rem; max-width: 80ch; }
-.etiquette { font: 500 0.75rem var(--police-code); color: var(--secondaire); letter-spacing: 0.04em; text-transform: uppercase; }
-.boite-html { background: var(--fond); border: 1px solid var(--filet); border-radius: 10px; padding: 12px 14px; display: grid; gap: 4px; align-content: start; font-size: 0.92rem; }
-.boite-html.accent { border: 2px solid var(--recherche); }
-.boite-titre { font-weight: 700; font-size: 1.05rem; }
-.statut { font-size: 0.82rem; color: var(--secondaire); }
-.accent .statut { color: var(--recherche); font-weight: 600; }
+figcaption { color: var(--secondaire); font-size: 0.88rem; max-width: 80ch; }
+.etiquette { font: 400 0.68rem/1.4 var(--police-code); letter-spacing: 0.12em; text-transform: uppercase; color: var(--discret); }
+.boite-html { background: var(--fond); border: 1px solid var(--filet); border-radius: 2px; padding: 14px 16px; display: grid; gap: 4px; align-content: start; font-size: 0.92rem; color: var(--secondaire); }
+.boite-html.accent { border-color: var(--couleur); }
+.boite-titre { font: 400 1.15rem/1.3 var(--police-titre); color: var(--texte); }
+.statut { font: 400 0.66rem/1.4 var(--police-code); letter-spacing: 0.1em; text-transform: uppercase; color: var(--discret); }
+.accent .statut { color: var(--couleur); }
 .pour-lecteur { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 /* Le jumeau : trois modules qui s'enchaînent, posés sur un même graphe */
 .modules { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 34px; }
 .modules > li { position: relative; }
-.modules > li + li::before { content: "→" / ""; position: absolute; left: -26px; top: 50%; transform: translateY(-50%); color: var(--secondaire); font-size: 1.2rem; }
+.modules > li + li::before { content: "→" / ""; position: absolute; left: -25px; top: 50%; transform: translateY(-50%); color: var(--discret); font-size: 1.1rem; }
 .module-tete { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
 .graphe { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 16px; align-items: center; }
 .mini-reseau { display: block; width: 100%; max-width: 460px; height: auto; justify-self: end; }
-.arc { stroke: var(--secondaire); stroke-opacity: 0.45; stroke-width: 2; }
-.arc-ferme { stroke: var(--secondaire); stroke-width: 2; stroke-dasharray: 5 5; }
-.report { stroke: var(--recherche); stroke-width: 3.5; fill: none; stroke-linejoin: round; stroke-linecap: round; }
-.noeud { fill: var(--surface); stroke: var(--secondaire); stroke-width: 2; }
-.t-legende { font: 400 14px var(--police-texte); fill: var(--secondaire); }
-.t-croix { font: 700 20px var(--police-texte); fill: var(--texte); }
+.arc { stroke: var(--secondaire); stroke-opacity: 0.4; stroke-width: 1.6; }
+.arc-ferme { stroke: var(--secondaire); stroke-width: 1.6; stroke-dasharray: 4 5; }
+.report { stroke: var(--couleur); stroke-width: 3; fill: none; stroke-linejoin: round; stroke-linecap: round; }
+.noeud { fill: var(--fond); stroke: var(--secondaire); stroke-width: 1.6; }
+.t-legende { font: 300 14px var(--police-texte); fill: var(--secondaire); }
+.t-croix { font: 400 20px var(--police-texte); fill: var(--texte); }
 
-/* Les frontières, d'ouest en est : une ligne de métro, horizontale sur un écran large, verticale sur un téléphone */
-
+/* Le volet interprovincial, à la fin du panneau du jumeau */
+.volet { display: grid; gap: 22px; padding-top: 34px; border-top: 1px solid var(--filet); }
+.volet > * { min-width: 0; }
+.volet h3 { font-size: clamp(1.4rem, 2.6vw, 1.8rem); font-weight: 300; }
 /* Le calcul, écrit comme une fraction : des dollars sur des camions */
 .calcul { display: grid; grid-template-columns: minmax(0, 1.25fr) auto minmax(0, 1fr); gap: 18px; align-items: center; }
 .fraction { display: grid; gap: 10px; }
-.barre-fraction { height: 3px; border-radius: 2px; background: var(--texte); }
-.egal { font-size: 1.6rem; font-weight: 700; text-align: center; }
+.barre-fraction { height: 1px; background: var(--texte); }
+.egal { font: 300 2.2rem/1 var(--police-titre); text-align: center; }
 
 /* La progression d'une classe, lue sur sa route */
-.progression { display: grid; gap: 18px; background: var(--surface); border: 1px solid var(--filet); border-top: 4px solid var(--couleur); border-radius: 12px; padding: 20px; }
-.compteur { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
-.compteur b { font-size: clamp(2.2rem, 5vw, 3rem); font-weight: 700; font-variant-numeric: tabular-nums; color: var(--couleur); line-height: 1; }
-.barre { height: 10px; border-radius: 999px; background: color-mix(in oklab, var(--texte) 8%, var(--surface)); overflow: hidden; }
-.barre span { display: block; height: 100%; width: 0; background: var(--couleur); border-radius: 999px; }
-.colonnes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
-.colonnes > div { display: grid; gap: 8px; align-content: start; }
-.liste-jours { list-style: none; padding: 0; display: grid; gap: 6px; }
-.liste-jours li { display: grid; grid-template-columns: 4.6em minmax(0, 1fr); gap: 8px; align-items: baseline; }
-.liste-jours .num { font: 500 0.82rem var(--police-code); color: var(--secondaire); }
+.progression { display: grid; gap: 20px; background: var(--surface); border: 1px solid var(--filet); border-radius: 3px; padding: 22px; }
+.compteur { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; color: var(--secondaire); }
+.compteur b { font: 300 clamp(2.6rem, 5vw, 3.4rem)/1 var(--police-titre); color: var(--couleur); font-variant-numeric: lining-nums; }
+.barre { height: 2px; background: var(--filet); position: relative; margin-block: 6px; }
+.barre span { display: block; height: 100%; width: 0; background: var(--couleur); position: relative; }
+.barre span::after { content: ""; position: absolute; right: -5px; top: -4px; width: 10px; height: 10px; border-radius: 50%; background: var(--couleur); box-shadow: 0 0 0 3px var(--surface); }
+.colonnes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+.colonnes > div { display: grid; gap: 10px; align-content: start; }
+.liste-jours { list-style: none; padding: 0; display: grid; gap: 0; border-top: 1px solid var(--filet); }
+.liste-jours li { display: grid; grid-template-columns: 4.6em minmax(0, 1fr); gap: 8px; align-items: baseline; padding: 7px 0; border-bottom: 1px solid var(--filet); }
+.liste-jours .num { font: 400 0.72rem var(--police-code); letter-spacing: 0.06em; color: var(--discret); }
+.liste-jours a { font-family: var(--police-titre); font-size: 1.05rem; }
 .vide { color: var(--secondaire); font-size: 0.95rem; }
-.avant { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
-.avant li { background: var(--surface); border: 1px solid var(--filet); border-radius: 12px; padding: 14px 16px; display: grid; gap: 6px; align-content: start; font-size: 0.95rem; }
-.avant .etat { font: 400 0.78rem var(--police-code); color: var(--secondaire); }
+.avant { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--filet); border-left: 1px solid var(--filet); }
+.avant li { border-right: 1px solid var(--filet); border-bottom: 1px solid var(--filet); padding: 20px 22px; display: grid; gap: 8px; align-content: start; font-size: 0.95rem; color: var(--secondaire); transition: background 0.15s; }
+.avant li:hover { background: var(--surface); }
+.avant h3 a { color: var(--texte); text-decoration: none; }
+.avant h3 a:hover { color: var(--accent); }
+.avant .etat { font: 400 0.68rem/1.4 var(--police-code); letter-spacing: 0.12em; text-transform: uppercase; color: var(--couleur); }
 
-footer { display: grid; gap: 8px; color: var(--secondaire); font-size: 0.9rem; border-top: 1px solid var(--filet); padding-top: 20px; margin-top: 16px; }
+footer { display: grid; gap: 8px; color: var(--secondaire); font-size: 0.88rem; border-top: 1px solid var(--filet); padding-top: 22px; margin-top: 20px; }
 
 @media (max-width: 720px) {
   .colonnes, .points, .avant, .graphe, .calcul { grid-template-columns: minmax(0, 1fr); }
   .modules { grid-template-columns: minmax(0, 1fr); gap: 30px; }
   .modules > li + li::before { content: "↓" / ""; left: 50%; top: -26px; transform: translateX(-50%); }
   .mini-reseau { justify-self: stretch; max-width: none; }
+  .onglets { gap: 0 22px; }
+  .faits > span { padding-right: 18px; margin-right: 18px; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
@@ -162,12 +192,13 @@ footer { display: grid; gap: 8px; color: var(--secondaire); font-size: 0.9rem; b
 <main class="vitrine">
   <header class="entete">
     <div class="ligne-haut">
-      <p class="surtitre">Polytechnique Montréal · CIRANO</p>
+      <span class="signature"><svg viewBox="0 0 30 10" aria-hidden="true"><circle cx="4" cy="5" r="3.2" fill="currentColor"/><line x1="7.6" y1="5" x2="22.4" y2="5" stroke="currentColor" stroke-width="1.4"/><circle cx="26" cy="5" r="3" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>akram bouznad</span>
       <div class="langues" role="group" aria-label="Langue · Language">
         <button type="button" data-choix-langue="fr" aria-pressed="true" lang="fr">FR</button>
         <button type="button" data-choix-langue="en" aria-pressed="false" lang="en">EN</button>
       </div>
     </div>
+    <p class="surtitre">Polytechnique Montréal · CIRANO</p>
     <h1>Akram Bouznad</h1>
     <p class="identite">
       <span data-l="fr" lang="fr">Diplômé en génie industriel (CPI) · maîtrise recherche, profil science des données, à Polytechnique Montréal et au CIRANO</span>
