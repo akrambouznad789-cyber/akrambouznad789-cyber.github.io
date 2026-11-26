@@ -7,20 +7,19 @@
 <meta name="description" content="Akram Bouznad : un jumeau numérique du réseau routier québécois, la valeur du camionnage entre les provinces, et deux formations intensives en IA, l'une pour construire avec des modèles, l'autre pour les faire tourner en local.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,300..600;1,300..600&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass+Mono:wght@400;500&family=Overpass:ital,wght@0,200..700;1,300..500&display=swap">
 <style>
-/* La vitrine : trois onglets, un par projet. Identité « Route de nuit », la même que la page d'accueil et les classes :
-   graphite bleuté, ambre, courbes de niveau ; Newsreader (titres), Hanken Grotesk en poids fins (texte),
-   IBM Plex Mono (étiquettes, chiffres). Sombre seulement.
-   Couleurs validées pour les daltoniens : la recherche prend le bleu (série 3), la classe Applied AI l'ambre (série 1),
-   la classe AI Inference la sarcelle (série 2). */
+/* La vitrine : trois onglets, un par projet. Identité « Carte d'étude », la même que la page d'accueil et les classes :
+   le charbon neutre d'une carte d'étude, une trame de points, des traits fins ; Overpass et Overpass Mono. Sombre seulement.
+   Couleurs validées pour les daltoniens : la recherche prend le bleu (série 3), la classe Applied AI le saumon (série 1),
+   la classe AI Inference la menthe (série 2). Chaque couleur a une variante plus claire pour les petits textes. */
 :root {
-  --fond: #232830; --surface: #2A3039; --relief: #323944; --texte: #ECE7DD; --secondaire: #AAB2BE; --discret: #959EAC;
-  --filet: #3B4350; --filet-fort: #4E5866; --signature: #EDBA5C; --accent: #EDBA5C; --sur-marque: #1B1F26;
-  --recherche: #5E8FE6; --ia: #CB9027; --inference: #2FAE9D;
-  --police-titre: "Newsreader", Georgia, "Times New Roman", serif;
-  --police-texte: "Hanken Grotesk", "Segoe UI", system-ui, sans-serif;
-  --police-code: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+  --fond: #1D1D21; --surface: #25252C; --relief: #2E2E36; --texte: #F2F2F2; --secondaire: #ABABB3; --discret: #8E8E98;
+  --filet: #3A3A44; --filet-fort: #55555F; --signature: #A9CBF2; --accent: #A9CBF2; --sur-marque: #151517;
+  --police-titre: "Overpass", "Segoe UI", system-ui, sans-serif;
+  --police-texte: "Overpass", "Segoe UI", system-ui, sans-serif;
+  --police-code: "Overpass Mono", ui-monospace, Consolas, monospace;
+  --recherche: #6E9EE2; --recherche-texte: #8DB3EC; --ia: #C95A50; --ia-texte: #E58376; --inference: #41B490; --inference-texte: #5CC9A5;
   color-scheme: dark;
 }
 
@@ -30,7 +29,7 @@
 
 * { box-sizing: border-box; }
 body {
-  margin: 0; background: var(--fond); color: var(--texte); font-family: var(--police-texte); font-weight: 300;
+  margin: 0; background-color: var(--fond); background-image: radial-gradient(circle at 1px 1px, rgb(255 255 255 / 0.05) 1px, transparent 1.5px); background-size: 22px 22px; color: var(--texte); font-family: var(--police-texte); font-weight: 300;
   font-size: 17px; line-height: 1.7; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
 }
 ::selection { background: color-mix(in oklab, var(--signature) 35%, transparent); }
@@ -40,7 +39,7 @@ body {
 }
 .vitrine > * { min-width: 0; }
 h1, h2, h3 { margin: 0; text-wrap: balance; font-family: var(--police-titre); font-weight: 400; letter-spacing: -0.01em; }
-h1 { font-size: clamp(3rem, 8vw, 5.2rem); line-height: 1; font-weight: 300; }
+h1 { font-size: clamp(3rem, 8vw, 5.2rem); line-height: 0.98; font-weight: 200; letter-spacing: -0.035em; }
 h2 { font-size: clamp(1.7rem, 3.4vw, 2.4rem); line-height: 1.1; font-weight: 300; }
 h3 { font-size: 1.22rem; line-height: 1.25; }
 strong, b { font-weight: 500; }
@@ -52,11 +51,6 @@ a:focus-visible, button:focus-visible, [role="tabpanel"]:focus-visible { outline
 
 /* L'en-tête : la marque et les langues, puis le nom, sur des courbes de niveau discrètes */
 .entete { display: grid; gap: 16px; position: relative; isolation: isolate; }
-.entete::before {
-  content: ""; position: absolute; z-index: -1; top: 62px; right: 0; width: min(560px, 74%); height: 300px;
-  background: var(--signature); opacity: 0.14; pointer-events: none;
-  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 440 230' fill='none' stroke='black' stroke-width='1'%3E%3Cg transform='translate(300 108)'%3E%3Cpath vector-effect='non-scaling-stroke' d='M-150-8C-142-70-62-104 18-98S162-52 156 8 88 108 0 102-158 52-150-8Z'/%3E%3Cpath vector-effect='non-scaling-stroke' transform='rotate(5) scale(.8)' d='M-150-8C-142-70-62-104 18-98S162-52 156 8 88 108 0 102-158 52-150-8Z'/%3E%3Cpath vector-effect='non-scaling-stroke' transform='rotate(10) scale(.61)' d='M-150-8C-142-70-62-104 18-98S162-52 156 8 88 108 0 102-158 52-150-8Z'/%3E%3Cpath vector-effect='non-scaling-stroke' transform='rotate(16) scale(.43)' d='M-150-8C-142-70-62-104 18-98S162-52 156 8 88 108 0 102-158 52-150-8Z'/%3E%3Cpath vector-effect='non-scaling-stroke' transform='rotate(23) scale(.26)' d='M-150-8C-142-70-62-104 18-98S162-52 156 8 88 108 0 102-158 52-150-8Z'/%3E%3Cpath vector-effect='non-scaling-stroke' transform='translate(-232 70) rotate(-8) scale(.5)' d='M-150-8C-142-70-62-104 18-98S162-52 156 8 88 108 0 102-158 52-150-8Z'/%3E%3Cpath vector-effect='non-scaling-stroke' transform='translate(-232 70) rotate(-2) scale(.3)' d='M-150-8C-142-70-62-104 18-98S162-52 156 8 88 108 0 102-158 52-150-8Z'/%3E%3C/g%3E%3C/svg%3E") no-repeat right top / contain; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 440 230' fill='none' stroke='black' stroke-width='1'%3E%3Cg transform='translate(300 108)'%3E%3Cpath vector-effect='non-scaling-stroke' d='M-150-8C-142-70-62-104 18-98S162-52 156 8 88 108 0 102-158 52-150-8Z'/%3E%3Cpath vector-effect='non-scaling-stroke' transform='rotate(5) scale(.8)' d='M-150-8C-142-70-62-104 18-98S162-52 156 8 88 108 0 102-158 52-150-8Z'/%3E%3Cpath vector-effect='non-scaling-stroke' transform='rotate(10) scale(.61)' d='M-150-8C-142-70-62-104 18-98S162-52 156 8 88 108 0 102-158 52-150-8Z'/%3E%3Cpath vector-effect='non-scaling-stroke' transform='rotate(16) scale(.43)' d='M-150-8C-142-70-62-104 18-98S162-52 156 8 88 108 0 102-158 52-150-8Z'/%3E%3Cpath vector-effect='non-scaling-stroke' transform='rotate(23) scale(.26)' d='M-150-8C-142-70-62-104 18-98S162-52 156 8 88 108 0 102-158 52-150-8Z'/%3E%3Cpath vector-effect='non-scaling-stroke' transform='translate(-232 70) rotate(-8) scale(.5)' d='M-150-8C-142-70-62-104 18-98S162-52 156 8 88 108 0 102-158 52-150-8Z'/%3E%3Cpath vector-effect='non-scaling-stroke' transform='translate(-232 70) rotate(-2) scale(.3)' d='M-150-8C-142-70-62-104 18-98S162-52 156 8 88 108 0 102-158 52-150-8Z'/%3E%3C/g%3E%3C/svg%3E") no-repeat right top / contain;
-}
 .entete .ligne-haut {
   display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
   padding-bottom: 14px; border-bottom: 1px solid var(--filet); margin-bottom: 26px;
@@ -78,7 +72,7 @@ a:focus-visible, button:focus-visible, [role="tabpanel"]:focus-visible { outline
 /* Les onglets : un trait de la couleur du projet sous l'onglet ouvert */
 .onglets { display: flex; flex-wrap: wrap; gap: 0 30px; border-bottom: 1px solid var(--filet); margin-top: 18px; }
 .onglets button {
-  --couleur: var(--recherche);
+  --couleur: var(--recherche); --couleur-texte: var(--recherche-texte);
   display: inline-flex; align-items: center; gap: 10px; min-height: 48px; margin-bottom: -1px;
   font: 400 1.18rem/1.2 var(--police-titre); color: var(--secondaire); background: none;
   border: 0; border-bottom: 2px solid transparent; padding: 10px 0; cursor: pointer;
@@ -87,15 +81,15 @@ a:focus-visible, button:focus-visible, [role="tabpanel"]:focus-visible { outline
 .onglets button:hover { color: var(--texte); }
 .onglets button[aria-selected="true"] { color: var(--texte); border-bottom-color: var(--couleur); }
 .onglets button[aria-selected="true"]::before { background: var(--couleur); }
-.onglets button.ia, .panneau.ia { --couleur: var(--ia); }
-.onglets button.inference, .panneau.inference { --couleur: var(--inference); }
+.onglets button.ia, .panneau.ia { --couleur: var(--ia); --couleur-texte: var(--ia-texte); }
+.onglets button.inference, .panneau.inference { --couleur: var(--inference); --couleur-texte: var(--inference-texte); }
 
 /* Un panneau */
-.panneau { --couleur: var(--recherche); display: grid; gap: 28px; padding-top: 10px; }
+.panneau { --couleur: var(--recherche); --couleur-texte: var(--recherche-texte); display: grid; gap: 28px; padding-top: 10px; }
 .panneau > * { min-width: 0; }
 .panneau[hidden] { display: none; }
 .panneau .titre { display: grid; gap: 12px; }
-.panneau .titre .surtitre { color: var(--couleur); }
+.panneau .titre .surtitre { color: var(--couleur-texte); }
 .question { font-size: 1.12rem; color: var(--secondaire); max-width: 66ch; }
 .faits { display: flex; flex-wrap: wrap; border-top: 1px solid var(--filet); border-bottom: 1px solid var(--filet); }
 .faits > span {
@@ -127,7 +121,7 @@ figcaption { color: var(--secondaire); font-size: 0.88rem; max-width: 80ch; }
 .boite-html.accent { border-color: var(--couleur); }
 .boite-titre { font: 400 1.15rem/1.3 var(--police-titre); color: var(--texte); }
 .statut { font: 400 0.66rem/1.4 var(--police-code); letter-spacing: 0.1em; text-transform: uppercase; color: var(--discret); }
-.accent .statut { color: var(--couleur); }
+.accent .statut { color: var(--couleur-texte); }
 .pour-lecteur { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 /* Le jumeau : trois modules qui s'enchaînent, posés sur un même graphe */
@@ -173,7 +167,7 @@ figcaption { color: var(--secondaire); font-size: 0.88rem; max-width: 80ch; }
 .avant li:hover { background: var(--surface); }
 .avant h3 a { color: var(--texte); text-decoration: none; }
 .avant h3 a:hover { color: var(--accent); }
-.avant .etat { font: 400 0.68rem/1.4 var(--police-code); letter-spacing: 0.12em; text-transform: uppercase; color: var(--couleur); }
+.avant .etat { font: 400 0.68rem/1.4 var(--police-code); letter-spacing: 0.12em; text-transform: uppercase; color: var(--couleur-texte); }
 
 footer { display: grid; gap: 8px; color: var(--secondaire); font-size: 0.88rem; border-top: 1px solid var(--filet); padding-top: 22px; margin-top: 20px; }
 
@@ -185,6 +179,16 @@ footer { display: grid; gap: 8px; color: var(--secondaire); font-size: 0.88rem; 
   .onglets { gap: 0 22px; }
   .faits > span { padding-right: 18px; margin-right: 18px; }
 }
+/* Le pied de page, le même sur tous les sites : des colonnes de liens, puis le nom en très grand. */
+.pied { display: grid; gap: 28px; padding-top: 34px; border-top: 1px solid var(--filet); }
+.pied-colonnes { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 22px; }
+.pied-titre { font: 400 0.7rem/1.4 var(--police-code); letter-spacing: 0.06em; text-transform: uppercase; color: var(--discret); margin-bottom: 8px; }
+.pied ul { list-style: none; padding: 0; display: grid; gap: 4px; }
+.pied ul a { color: var(--texte); text-decoration: none; font-size: 0.95rem; }
+.pied ul a:hover { color: var(--accent); }
+.pied-nom { display: block; width: 100%; height: auto; }
+.pied-nom text { font-family: var(--police-titre); font-weight: 300; fill: var(--texte); }
+.pied-bas { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 20px; font: 400 0.72rem/1.4 var(--police-code); color: var(--discret); }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
 </head>
@@ -420,11 +424,16 @@ footer { display: grid; gap: 8px; color: var(--secondaire); font-size: 0.88rem; 
     </p>
   </section>
 
-  <footer>
-    <p data-l="fr" lang="fr">Chaque onglet résume un projet ; le détail, le code et les données publiques sont dans ses dépôts, sur <a href="https://github.com/akrambouznad789-cyber">GitHub</a>.</p>
-    <p data-l="en" lang="en">Each tab summarizes a project; the details, code and public data are in its repositories, on <a href="https://github.com/akrambouznad789-cyber">GitHub</a>.</p>
-    <p data-l="fr" lang="fr">Mise en page et textes de cette page : l'assistant IA, à partir des projets publiés. Projets, code et mots : Akram.</p>
-    <p data-l="en" lang="en">Layout and text of this page: the AI assistant, drawn from the published projects. Projects, code and words: Akram; the English version of his introduction was translated by the AI assistant.</p>
+<footer class="pied">
+    <div class="pied-colonnes">
+      <div><p class="pied-titre">Classes</p><ul><li><a href="https://akrambouznad789-cyber.github.io/applied-ai-intensive-class/">Applied AI</a></li><li><a href="https://akrambouznad789-cyber.github.io/ai-inference-intensive-class/">AI Inference</a></li></ul></div>
+      <div><p class="pied-titre"><span data-l="fr" lang="fr">Parcours</span><span data-l="en" lang="en">Path</span></p><ul><li><a href="https://akrambouznad789-cyber.github.io/"><span data-l="fr" lang="fr">Vitrine</span><span data-l="en" lang="en">Showcase</span></a></li><li><a href="https://akrambouznad789-cyber.github.io/roadmap-ia/">Roadmap</a></li></ul></div>
+      <div><p class="pied-titre">Code</p><ul><li><a href="https://github.com/akrambouznad789-cyber">GitHub</a></li></ul></div>
+      <div><p class="pied-titre">Contact</p><ul><li><a href="https://www.linkedin.com/in/akram-bouznad-68aa7b292/">LinkedIn</a></li></ul></div>
+    </div>
+    <svg class="pied-nom" viewBox="0 0 1000 128" role="img" aria-label="Akram Bouznad"><text x="0" y="106" font-size="150" textLength="1000" lengthAdjust="spacingAndGlyphs">akram bouznad</text></svg>
+    <p class="pied-bas"><span data-l="fr" lang="fr">Mise en page et textes de cette page : l'assistant IA, à partir des projets publiés. Projets, code et mots : Akram.</span><span data-l="en" lang="en">Layout and text of this page: the AI assistant, drawn from the published projects. Projects, code and words: Akram; the English version of his introduction was translated by the AI assistant.</span></p>
+    <p class="pied-bas"><span>Local models and running things on premise.</span><span>Polytechnique Montréal · CIRANO</span></p>
   </footer>
 </main>
 
