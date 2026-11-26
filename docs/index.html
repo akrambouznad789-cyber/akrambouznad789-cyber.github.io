@@ -124,16 +124,6 @@ figcaption { color: var(--secondaire); font-size: 0.9rem; max-width: 80ch; }
 .t-croix { font: 700 20px var(--police-texte); fill: var(--texte); }
 
 /* Les frontières, d'ouest en est : une ligne de métro, horizontale sur un écran large, verticale sur un téléphone */
-.liste-frontieres { list-style: none; padding: 36px 0 0; margin-bottom: 12px; display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); position: relative; }
-.liste-frontieres::before { content: ""; position: absolute; left: calc(100% / 18); right: calc(100% / 18); top: 42px; height: 2px; background: color-mix(in oklab, var(--secondaire) 55%, transparent); }
-.liste-frontieres li { position: relative; display: grid; justify-items: center; gap: 8px; }
-.liste-frontieres li::before { content: ""; width: 14px; height: 14px; border-radius: 50%; background: var(--surface); border: 2px solid var(--secondaire); box-sizing: border-box; position: relative; z-index: 1; }
-.liste-frontieres li.accent::before { background: var(--recherche); border-color: var(--recherche); }
-.liste-frontieres .code { font: 500 0.75rem var(--police-code); color: var(--secondaire); }
-.liste-frontieres .accent .code { color: var(--texte); font-weight: 600; }
-.liste-frontieres .remarque { position: absolute; bottom: calc(100% + 4px); white-space: nowrap; font-size: 0.85rem; font-weight: 600; color: var(--recherche); }
-.liste-frontieres .vers-gauche .remarque { right: calc(50% - 7px); }
-.liste-frontieres .vers-droite .remarque { left: calc(50% - 7px); }
 
 /* Le calcul, écrit comme une fraction : des dollars sur des camions */
 .calcul { display: grid; grid-template-columns: minmax(0, 1.25fr) auto minmax(0, 1fr); gap: 18px; align-items: center; }
@@ -164,10 +154,6 @@ footer { display: grid; gap: 8px; color: var(--secondaire); font-size: 0.9rem; b
   .modules { grid-template-columns: minmax(0, 1fr); gap: 30px; }
   .modules > li + li::before { content: "↓" / ""; left: 50%; top: -26px; transform: translateX(-50%); }
   .mini-reseau { justify-self: stretch; max-width: none; }
-  .liste-frontieres { grid-template-columns: minmax(0, 1fr); padding-top: 0; gap: 10px; }
-  .liste-frontieres::before { left: 6px; right: auto; top: 10px; bottom: 10px; width: 2px; height: auto; }
-  .liste-frontieres li { grid-template-columns: 14px auto minmax(0, 1fr); justify-items: start; align-items: center; gap: 12px; }
-  .liste-frontieres .remarque, .liste-frontieres .vers-gauche .remarque, .liste-frontieres .vers-droite .remarque { position: static; white-space: normal; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
@@ -199,9 +185,6 @@ footer { display: grid; gap: 8px; color: var(--secondaire); font-size: 0.9rem; b
     <button type="button" role="tab" id="onglet-jumeau" aria-controls="panneau-jumeau" data-ancre="jumeau" aria-selected="true">
       <span data-l="fr" lang="fr">Jumeau numérique</span><span data-l="en" lang="en">Digital twin</span>
     </button>
-    <button type="button" role="tab" id="onglet-transports-canada" aria-controls="panneau-transports-canada" data-ancre="transports-canada" aria-selected="false" tabindex="-1">
-      <span data-l="fr" lang="fr">Transports Canada</span><span data-l="en" lang="en">Transport Canada</span>
-    </button>
     <button type="button" role="tab" class="ia" id="onglet-cours-ia" aria-controls="panneau-cours-ia" data-ancre="cours-ia" aria-selected="false" tabindex="-1">
       <span data-l="fr" lang="fr">Cours IA</span><span data-l="en" lang="en">AI class</span>
     </button>
@@ -213,7 +196,7 @@ footer { display: grid; gap: 8px; color: var(--secondaire); font-size: 0.9rem; b
   <!-- ============ Onglet 1 : le jumeau numérique ============ -->
   <section class="panneau" role="tabpanel" id="panneau-jumeau" aria-labelledby="onglet-jumeau" tabindex="0">
     <div class="titre">
-      <p class="surtitre"><span data-l="fr" lang="fr">Recherche · Polytechnique Montréal et CIRANO, avec Transports Canada et le MTMD</span><span data-l="en" lang="en">Research · Polytechnique Montréal and CIRANO, with Transport Canada and Quebec's Ministry of Transportation (MTMD)</span></p>
+      <p class="surtitre"><span data-l="fr" lang="fr">Recherche · Polytechnique Montréal et CIRANO</span><span data-l="en" lang="en">Research · Polytechnique Montréal and CIRANO</span></p>
       <h2><span data-l="fr" lang="fr">Jumeau numérique : la résilience du réseau routier québécois</span><span data-l="en" lang="en">Digital twin: the resilience of Quebec's road network</span></h2>
       <p class="question"><span data-l="fr" lang="fr">Combien de camions circulent sur chaque grande liaison routière du Québec, quelle valeur de marchandises transportent-ils, et que se passe-t-il quand une liaison ferme ?</span><span data-l="en" lang="en">How many trucks travel on each major road link in Quebec, what value of goods do they carry, and what happens when a link closes?</span></p>
     </div>
@@ -276,14 +259,14 @@ footer { display: grid; gap: 8px; color: var(--secondaire); font-size: 0.9rem; b
     </figure>
 
     <ul class="points">
-      <li data-l="fr" lang="fr"><b>Module 1, terminé</b>Chaque liaison est tracée sur le vrai réseau routier et reçoit les comptages du MTQ situés sur son itinéraire. Les années manquantes sont comblées par interpolation, forêts aléatoires et stations voisines, avec une précision mesurée sur des données mises de côté : 304 liaisons sur 307 ont un trafic journalier.</li>
+      <li data-l="fr" lang="fr"><b>Module 1, terminé</b>Chaque liaison est tracée sur le vrai réseau routier et reçoit les comptages routiers provinciaux situés sur son itinéraire. Les années manquantes sont comblées par interpolation, forêts aléatoires et stations voisines, avec une précision mesurée sur des données mises de côté : 304 liaisons sur 307 ont un trafic journalier.</li>
       <li data-l="en" lang="en"><b>Module 1, done</b>Each link is traced on the real road network and receives the provincial traffic counts along its route. Missing years are filled by interpolation, random forests and neighbouring stations, with accuracy measured on held-out data: 304 of 307 links have a daily traffic value.</li>
       <li data-l="fr" lang="fr"><b>Module 2, en cours</b>Une enquête en bordure de route (114&#8239;734 camions arrêtés, dont 36&#8239;879 rejoués sur le réseau) sert à estimer la valeur des marchandises sur chaque liaison. Les montants restent provisoires ; une carte interactive montre la méthode étape par étape.</li>
       <li data-l="en" lang="en"><b>Module 2, in progress</b>A roadside survey (114,734 trucks stopped, 36,879 of them replayed on the network) is used to estimate the value of goods on each link. Dollar values are still provisional; an interactive map walks through the method step by step.</li>
       <li data-l="fr" lang="fr"><b>Module 3, le jumeau</b>Un modèle de choix d'itinéraire, calé en PyTorch sur les comptages de 2025 et sur l'enquête, répartit les camions entre les routes. Validé sans fuite spatiale contre deux bases : il ne prédit pas mieux les débits que le routage simple, mais choisit mieux les routes, et c'est ce qui rend les reports simulables. Chaque liaison est fermée à tour de rôle pour classer les liaisons critiques.</li>
       <li data-l="en" lang="en"><b>Module 3, the twin</b>A route-choice model, calibrated with PyTorch on 2025 truck counts and on the survey, splits trucks between routes. Validated without spatial leakage against two baselines: it does not predict counts better than simple routing, but it chooses routes better, which is what makes detours possible to simulate. Every link is closed in turn to rank the critical links.</li>
-      <li data-l="fr" lang="fr"><b>Emballé comme un produit</b>Paquet Python, 37 tests, intégration continue, suivi des essais dans MLflow, API FastAPI et image Docker testée par la CI. Destiné à l'équipe du jumeau numérique du CIRANO et aux analystes du MTMD et de Transports Canada.</li>
-      <li data-l="en" lang="en"><b>Packaged as a product</b>Python package, 37 tests, continuous integration, experiment tracking in MLflow, a FastAPI service and a Docker image tested in CI. Intended for CIRANO's digital twin team and for analysts at the MTMD and Transport Canada.</li>
+      <li data-l="fr" lang="fr"><b>Emballé comme un produit</b>Paquet Python, 37 tests, intégration continue, suivi des essais dans MLflow, API FastAPI et image Docker testée par la CI. Destiné à l'équipe du jumeau numérique du CIRANO et aux analystes en transport.</li>
+      <li data-l="en" lang="en"><b>Packaged as a product</b>Python package, 37 tests, continuous integration, experiment tracking in MLflow, a FastAPI service and a Docker image tested in CI. Intended for CIRANO's digital twin team and for transportation analysts.</li>
     </ul>
 
     <ul class="pile" aria-label="Outils · Tools">
@@ -296,36 +279,12 @@ footer { display: grid; gap: 8px; color: var(--secondaire); font-size: 0.9rem; b
       <a class="bouton" href="https://akrambouznad789-cyber.github.io/projet-resilience-cirano/docs/demo/"><span data-l="fr" lang="fr">La version courte ↗</span><span data-l="en" lang="en">Short version ↗</span></a>
       <a class="bouton" href="https://github.com/akrambouznad789-cyber/projet-resilience-cirano"><span data-l="fr" lang="fr">Le code ↗</span><span data-l="en" lang="en">Code ↗</span></a>
     </p>
-  </section>
 
-  <!-- ============ Onglet 2 : Transports Canada ============ -->
-  <section class="panneau" role="tabpanel" id="panneau-transports-canada" aria-labelledby="onglet-transports-canada" tabindex="0" hidden>
-    <div class="titre">
-      <p class="surtitre"><span data-l="fr" lang="fr">Recherche · CIRANO · l'autre brique du jumeau numérique de transport</span><span data-l="en" lang="en">Research · CIRANO · the other building block of the transportation digital twin</span></p>
-      <h2><span data-l="fr" lang="fr">La valeur du camionnage entre les provinces</span><span data-l="en" lang="en">The value of interprovincial trucking</span></h2>
+    <section class="volet" aria-labelledby="volet-titre">
+      <p class="surtitre"><span data-l="fr" lang="fr">Volet complémentaire · CIRANO</span><span data-l="en" lang="en">Complementary building block · CIRANO</span></p>
+      <h3 id="volet-titre"><span data-l="fr" lang="fr">La valeur du camionnage entre les provinces</span><span data-l="en" lang="en">The value of interprovincial trucking</span></h3>
       <p class="question"><span data-l="fr" lang="fr">Combien vaut, en moyenne, la marchandise d'un camion qui traverse une frontière entre deux provinces ?</span><span data-l="en" lang="en">On average, what are the goods worth in a truck that crosses a provincial border?</span></p>
-    </div>
-
-    <p class="faits">
-      <span><b>9</b><span data-l="fr" lang="fr">interfaces interprovinciales</span><span data-l="en" lang="en">interprovincial interfaces</span></span>
-      <span><b>66</b><span data-l="fr" lang="fr">segments routiers</span><span data-l="en" lang="en">road segments</span></span>
-      <span><b data-l="fr" lang="fr">2013 à 2017</b><b data-l="en" lang="en">2013 to 2017</b></span>
-      <span><b>5</b><span data-l="fr" lang="fr">requêtes SQL enchaînées</span><span data-l="en" lang="en">chained SQL queries</span></span>
-    </p>
-
-    <figure class="schema">
-      <p class="etiquette"><span data-l="fr" lang="fr">Les frontières, d'ouest en est</span><span data-l="en" lang="en">The borders, west to east</span></p>
-      <ol class="liste-frontieres">
-        <li><span class="code">BC_AB</span></li>
-        <li><span class="code">AB_SK</span></li>
-        <li><span class="code">SK_MB</span></li>
-        <li class="accent vers-gauche"><span class="code">MB_ON</span><span class="remarque"><span data-l="fr" lang="fr">la plus forte valeur par camion</span><span data-l="en" lang="en">highest value per truck</span></span></li>
-        <li class="accent vers-droite"><span class="code">ON_QC</span><span class="remarque"><span data-l="fr" lang="fr">la plus grande valeur échangée</span><span data-l="en" lang="en">largest traded value</span></span></li>
-        <li><span class="code">QC_NB</span></li>
-        <li><span class="code">NB_NS</span></li>
-        <li><span class="code">NB_PE</span></li>
-        <li><span class="code">NS_NL</span></li>
-      </ol>
+      <figure class="schema">
       <div class="calcul">
         <div class="fraction">
           <div class="boite-html">
@@ -347,37 +306,28 @@ footer { display: grid; gap: 8px; color: var(--secondaire); font-size: 0.9rem; b
           <p><span data-l="fr" lang="fr">par interface et par année</span><span data-l="en" lang="en">per interface and per year</span></p>
         </div>
       </div>
-      <figcaption><span data-l="fr" lang="fr">La valeur annuelle des échanges par camion, divisée par le nombre de camions qui traversent la même frontière.</span><span data-l="en" lang="en">The yearly value of trade by truck, divided by the number of trucks crossing the same border.</span></figcaption>
-    </figure>
-
-    <ul class="points">
-      <li data-l="fr" lang="fr"><b>L'idée</b>Un poste de comptage dit combien de camions traversent une frontière ; une table de Statistique Canada dit quelle valeur de marchandises la traverse par camion. Mises en correspondance au niveau de l'interface, les deux sources donnent la valeur moyenne par camion.</li>
-      <li data-l="en" lang="en"><b>The idea</b>A count station tells how many trucks cross a border; a Statistics Canada table tells what value of goods crosses it by truck. Matched at the level of the interface, the two sources give the average value per truck.</li>
-      <li data-l="fr" lang="fr"><b>La base de données</b>Une base Microsoft Access de 5 tables, avec leurs clés, et 5 requêtes SQL enchaînées : du comptage brut à la valeur par camion.</li>
-      <li data-l="en" lang="en"><b>The database</b>A Microsoft Access database of 5 keyed tables and 5 chained SQL queries: from the raw count to the value per truck.</li>
-      <li data-l="fr" lang="fr"><b>La fiabilité, visible</b>Chaque comptage est codé réel, calculé ou estimé, pour lire la qualité des données d'une frontière à l'autre.</li>
-      <li data-l="en" lang="en"><b>Reliability, made visible</b>Each count is coded as real, calculated or estimated, so data quality can be read border by border.</li>
-      <li data-l="fr" lang="fr"><b>Ce qui ressort</b>La frontière Ontario–Québec domine de loin la valeur échangée ; la frontière Manitoba–Ontario porte la valeur par camion la plus élevée, mais sur des comptages surtout estimés.</li>
-      <li data-l="en" lang="en"><b>What stands out</b>The Ontario–Quebec border dominates traded value by far; the Manitoba–Ontario border carries the highest value per truck, though on mostly estimated counts.</li>
-    </ul>
-
-    <p data-l="fr" lang="fr">C'est l'une des deux briques du jumeau numérique de transport mené au CIRANO ; l'autre est le réseau routier québécois, dans l'onglet <a href="#jumeau">Jumeau numérique</a>.</p>
-    <p data-l="en" lang="en">This is one of the two building blocks of the transportation digital twin at CIRANO; the other is Quebec's road network, in the <a href="#jumeau">Digital twin</a> tab.</p>
-
-    <ul class="pile" aria-label="Outils · Tools">
-      <li>R</li><li>ggplot2</li><li>SQL</li><li>Microsoft Access</li>
-    </ul>
-
-    <p class="actions">
-      <a class="bouton principal" href="https://github.com/akrambouznad789-cyber/projet-interfaces-cirano"><span data-l="fr" lang="fr">Le code et la méthode ↗</span><span data-l="en" lang="en">Code and method ↗</span></a>
-    </p>
+        <figcaption><span data-l="fr" lang="fr">La valeur annuelle des échanges par camion, divisée par le nombre de camions qui traversent la même frontière.</span><span data-l="en" lang="en">The yearly value of trade by truck, divided by the number of trucks crossing the same border.</span></figcaption>
+      </figure>
+      <ul class="points">
+        <li data-l="fr" lang="fr"><b>L'idée</b>Pour 9 frontières interprovinciales (66 segments routiers, de 2013 à 2017), un poste de comptage dit combien de camions traversent ; une table de Statistique Canada dit quelle valeur de marchandises passe par camion. Une base Access de 5 tables et 5 requêtes SQL enchaînées relie les deux, et chaque comptage est codé réel, calculé ou estimé.</li>
+        <li data-l="en" lang="en"><b>The idea</b>For 9 interprovincial borders (66 road segments, 2013 to 2017), a count station tells how many trucks cross; a Statistics Canada table tells what value of goods crosses by truck. An Access database of 5 tables and 5 chained SQL queries links the two, and each count is coded as real, calculated or estimated.</li>
+        <li data-l="fr" lang="fr"><b>Ce qui ressort</b>La frontière Ontario–Québec domine de loin la valeur échangée ; la frontière Manitoba–Ontario porte la valeur par camion la plus élevée, mais sur des comptages surtout estimés.</li>
+        <li data-l="en" lang="en"><b>What stands out</b>The Ontario–Quebec border dominates traded value by far; the Manitoba–Ontario border carries the highest value per truck, though on mostly estimated counts.</li>
+      </ul>
+      <ul class="pile" aria-label="Outils · Tools">
+        <li>R</li><li>ggplot2</li><li>SQL</li><li>Microsoft Access</li>
+      </ul>
+      <p class="actions">
+        <a class="bouton" href="https://github.com/akrambouznad789-cyber/projet-interfaces-cirano"><span data-l="fr" lang="fr">Le code et la méthode ↗</span><span data-l="en" lang="en">Code and method ↗</span></a>
+      </p>
+    </section>
   </section>
 
   <!-- ============ Onglet 3 : la classe IA ============ -->
   <section class="panneau ia" role="tabpanel" id="panneau-cours-ia" aria-labelledby="onglet-cours-ia" tabindex="0" hidden>
     <div class="titre">
       <p class="surtitre"><span data-l="fr" lang="fr">Formation intensive · 9 phases · 140 jours</span><span data-l="en" lang="en">Intensive class · 9 phases · 140 days</span></p>
-      <h2>Intensive AI Engineering Class</h2>
+      <h2>Applied AI Intensive Class</h2>
       <p class="question"><span data-l="fr" lang="fr">Construire avec des modèles : des données jusqu'à un modèle de langage ouvert, affiné et mis en service en local. La théorie d'abord, une page par jour, un projet tous les 7 à 10 jours.</span><span data-l="en" lang="en">Building with models: from data to an open language model, fine-tuned and served locally. Theory first, one page a day, a project every 7 to 10 days.</span></p>
     </div>
 
@@ -414,9 +364,9 @@ footer { display: grid; gap: 8px; color: var(--secondaire); font-size: 0.9rem; b
     </ul>
 
     <p class="actions">
-      <a class="bouton principal" href="https://akrambouznad789-cyber.github.io/intensive-ai-engineering-class/"><span data-l="fr" lang="fr">La route des 140 jours ↗</span><span data-l="en" lang="en">The 140-day route ↗</span></a>
+      <a class="bouton principal" href="https://akrambouznad789-cyber.github.io/applied-ai-intensive-class/"><span data-l="fr" lang="fr">La route des 140 jours ↗</span><span data-l="en" lang="en">The 140-day route ↗</span></a>
       <a class="bouton" href="https://akrambouznad789-cyber.github.io/roadmap-ia/"><span data-l="fr" lang="fr">La carte des deux classes ↗</span><span data-l="en" lang="en">Map of both classes ↗</span></a>
-      <a class="bouton" href="https://github.com/akrambouznad789-cyber/intensive-ai-engineering-class"><span data-l="fr" lang="fr">Le code ↗</span><span data-l="en" lang="en">Code ↗</span></a>
+      <a class="bouton" href="https://github.com/akrambouznad789-cyber/applied-ai-intensive-class"><span data-l="fr" lang="fr">Le code ↗</span><span data-l="en" lang="en">Code ↗</span></a>
     </p>
   </section>
 
@@ -424,7 +374,7 @@ footer { display: grid; gap: 8px; color: var(--secondaire); font-size: 0.9rem; b
   <section class="panneau inference" role="tabpanel" id="panneau-cours-inference" aria-labelledby="onglet-cours-inference" tabindex="0" hidden>
     <div class="titre">
       <p class="surtitre"><span data-l="fr" lang="fr">Formation intensive · 6 phases · 140 jours</span><span data-l="en" lang="en">Intensive class · 6 phases · 140 days</span></p>
-      <h2>Intensive Inference Engineering Class</h2>
+      <h2>AI Inference Intensive Class</h2>
       <p class="question"><span data-l="fr" lang="fr">Faire tourner des modèles sur sa propre machine : mémoire, quantification, service, experts, jusqu'à une appliance privée mesurée avant et après. Un lab tous les 5 à 10 jours.</span><span data-l="en" lang="en">Running models on your own hardware: memory, quantization, serving, mixture of experts, up to a private appliance measured before and after. A lab every 5 to 10 days.</span></p>
     </div>
 
@@ -433,9 +383,9 @@ footer { display: grid; gap: 8px; color: var(--secondaire); font-size: 0.9rem; b
     </div>
 
     <p class="actions">
-      <a class="bouton principal" href="https://akrambouznad789-cyber.github.io/intensive-inference-engineering-class/"><span data-l="fr" lang="fr">La route des 140 jours ↗</span><span data-l="en" lang="en">The 140-day route ↗</span></a>
+      <a class="bouton principal" href="https://akrambouznad789-cyber.github.io/ai-inference-intensive-class/"><span data-l="fr" lang="fr">La route des 140 jours ↗</span><span data-l="en" lang="en">The 140-day route ↗</span></a>
       <a class="bouton" href="https://akrambouznad789-cyber.github.io/roadmap-ia/"><span data-l="fr" lang="fr">La carte des deux classes ↗</span><span data-l="en" lang="en">Map of both classes ↗</span></a>
-      <a class="bouton" href="https://github.com/akrambouznad789-cyber/intensive-inference-engineering-class"><span data-l="fr" lang="fr">Le code ↗</span><span data-l="en" lang="en">Code ↗</span></a>
+      <a class="bouton" href="https://github.com/akrambouznad789-cyber/ai-inference-intensive-class"><span data-l="fr" lang="fr">Le code ↗</span><span data-l="en" lang="en">Code ↗</span></a>
     </p>
   </section>
 
@@ -522,8 +472,8 @@ footer { display: grid; gap: 8px; color: var(--secondaire); font-size: 0.9rem; b
   const NOMBRE_DE_JOURS = 140;
   const CLASSES = {
     ia: {
-      chemin: "/intensive-ai-engineering-class/",
-      adresse: "https://akrambouznad789-cyber.github.io/intensive-ai-engineering-class/",
+      chemin: "/applied-ai-intensive-class/",
+      adresse: "https://akrambouznad789-cyber.github.io/applied-ai-intensive-class/",
       langueDesTitres: "en",
       idJours: "jours-publies", idPhases: "phases-de-la-classe",
       cles: { numero: "numero", titre: "titre", nom: "nom", debut: "debut", fin: "fin", projets: "projets" },
@@ -531,8 +481,8 @@ footer { display: grid; gap: 8px; color: var(--secondaire); font-size: 0.9rem; b
       motProjet: { fr: ["projet", "projets"], en: ["project", "projects"] },
     },
     inference: {
-      chemin: "/intensive-inference-engineering-class/",
-      adresse: "https://akrambouznad789-cyber.github.io/intensive-inference-engineering-class/",
+      chemin: "/ai-inference-intensive-class/",
+      adresse: "https://akrambouznad789-cyber.github.io/ai-inference-intensive-class/",
       langueDesTitres: "en",
       idJours: "published-days", idPhases: "phases-of-the-class",
       cles: { numero: "number", titre: "title", nom: "name", debut: "first", fin: "last", projets: "labs" },
