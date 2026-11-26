@@ -1,0 +1,13 @@
+# Contexte privé : il reste sur ce PC et n'ira jamais sur GitHub.
+CLAUDE.md
+CLAUDE.local.md
+contexte/
+.claude/settings.local.json
+
+# Fichiers de travail
+.vscode/
+.captures/
+.venv/
+__pycache__/
+.pytest_cache/
+*.pyc

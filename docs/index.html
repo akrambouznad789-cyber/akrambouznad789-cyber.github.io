@@ -1,0 +1,661 @@
+<!doctype html>
+<html lang="fr" data-langue="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Akram Bouznad</title>
+<meta name="description" content="Akram Bouznad : un jumeau numérique du réseau routier québécois, la valeur du camionnage entre les provinces, et deux formations intensives en IA, l'une pour construire avec des modèles, l'autre pour les faire tourner en local.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;600;700&display=swap">
+<style>
+/* La vitrine : quatre onglets, un par projet. Charte « Quiet Light indigo ».
+   Couleurs fixes de la charte : la recherche prend l'orange (série 2), la classe IA l'indigo (série 1),
+   la classe Inférence la sarcelle (série 3). */
+:root {
+  --fond: #F5F5F5; --surface: #FFFFFF; --texte: #333333; --secondaire: #6B6B7E; --filet: #D9D9E3;
+  --accent: #4F4FC4; --recherche: #C0702A; --ia: #4F4FC4; --inference: #008B7E;
+  --police-texte: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --police-code: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --fond: #1C1C24; --surface: #262632; --texte: #E6E6EE; --secondaire: #A3A3B5; --filet: #3A3A4A;
+    --accent: #9C9CF2; --recherche: #C47A38; --ia: #7C7CE8; --inference: #2FA898; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --fond: #1C1C24; --surface: #262632; --texte: #E6E6EE; --secondaire: #A3A3B5; --filet: #3A3A4A;
+  --accent: #9C9CF2; --recherche: #C47A38; --ia: #7C7CE8; --inference: #2FA898; color-scheme: dark;
+}
+
+/* Deux langues dans la même page : on cache celle qui n'est pas choisie.
+   Un texte sans data-l (un titre de jour, un nom propre) reste toujours visible. */
+:root[data-langue="fr"] [data-l="en"], :root[data-langue="en"] [data-l="fr"] { display: none !important; }
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--fond); color: var(--texte); font-family: var(--police-texte); font-size: 17px; line-height: 1.6; }
+.vitrine {
+  max-width: 1080px; margin: 0 auto; display: grid; gap: 28px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 28px 64px;
+}
+.vitrine > * { min-width: 0; }
+h1, h2, h3 { margin: 0; line-height: 1.12; text-wrap: balance; letter-spacing: -0.01em; }
+h1 { font-size: clamp(2.4rem, 6vw, 3.6rem); font-weight: 700; }
+h2 { font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 700; }
+h3 { font-size: 1.1rem; font-weight: 700; }
+p, ul, ol, figure { margin: 0; }
+a { color: var(--accent); text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible, [role="tabpanel"]:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.surtitre { font-family: var(--police-code); font-size: 0.82rem; color: var(--secondaire); letter-spacing: 0.02em; }
+
+/* L'en-tête */
+.entete { display: grid; gap: 12px; }
+.entete .ligne-haut { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+.identite { font-size: 1.08rem; color: var(--secondaire); max-width: 70ch; }
+.presentation { font-size: 1.15rem; max-width: 66ch; }
+.liens-perso { display: flex; flex-wrap: wrap; gap: 8px 18px; font-weight: 600; }
+.langues { display: inline-flex; border: 1px solid var(--filet); border-radius: 999px; padding: 3px; background: var(--surface); }
+.langues button {
+  font: 600 0.85rem/1 var(--police-code); color: var(--secondaire); background: none; border: 0; border-radius: 999px;
+  padding: 8px 12px; cursor: pointer; min-width: 44px; min-height: 36px;
+}
+.langues button[aria-pressed="true"] { background: var(--accent); color: var(--surface); }
+
+/* Les onglets */
+.onglets { display: flex; flex-wrap: wrap; gap: 8px; border-bottom: 1px solid var(--filet); padding-bottom: 12px; }
+.onglets button {
+  --couleur: var(--recherche);
+  display: inline-flex; align-items: center; gap: 9px; min-height: 44px;
+  font: 600 0.98rem/1.2 var(--police-texte); color: var(--texte); background: var(--surface);
+  border: 1px solid var(--filet); border-radius: 999px; padding: 10px 16px; cursor: pointer;
+}
+.onglets button::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--couleur); flex: none; }
+.onglets button[aria-selected="true"] { border-color: var(--couleur); box-shadow: inset 0 0 0 1px var(--couleur); background: color-mix(in oklab, var(--couleur) 10%, var(--surface)); }
+.onglets button.ia, .panneau.ia { --couleur: var(--ia); }
+.onglets button.inference, .panneau.inference { --couleur: var(--inference); }
+
+/* Un panneau */
+.panneau { --couleur: var(--recherche); display: grid; gap: 22px; }
+.panneau > * { min-width: 0; }
+.panneau[hidden] { display: none; }
+.panneau .titre { display: grid; gap: 10px; border-left: 4px solid var(--couleur); padding-left: 16px; }
+.question { font-size: 1.15rem; max-width: 68ch; }
+.faits { display: flex; flex-wrap: wrap; gap: 6px 28px; color: var(--secondaire); }
+.faits b { color: var(--texte); font-size: 1.4rem; font-weight: 700; margin-right: 6px; font-variant-numeric: tabular-nums; }
+.points { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.points li { background: var(--surface); border: 1px solid var(--filet); border-radius: 12px; padding: 14px 16px; font-size: 0.97rem; }
+.points b { display: block; margin-bottom: 4px; }
+.pile { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; padding: 0; }
+.pile li { font: 400 0.8rem/1 var(--police-code); color: var(--secondaire); border: 1px solid var(--filet); border-radius: 6px; padding: 6px 8px; background: var(--surface); }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.bouton {
+  display: inline-flex; align-items: center; min-height: 44px; font: 600 0.95rem/1.2 var(--police-texte);
+  padding: 10px 16px; border-radius: 999px; text-decoration: none; border: 1px solid var(--couleur); color: var(--texte); background: var(--surface);
+}
+.bouton.principal { background: var(--couleur); color: var(--surface); }
+.bouton:hover { filter: brightness(1.06); }
+
+/* Les schémas, en HTML : en ligne sur un écran large, empilés sur un téléphone, toujours lisibles. */
+.schema { display: grid; gap: 14px; background: var(--surface); border: 1px solid var(--filet); border-radius: 12px; padding: 18px; }
+.schema > * { min-width: 0; }
+figcaption { color: var(--secondaire); font-size: 0.9rem; max-width: 80ch; }
+.etiquette { font: 500 0.75rem var(--police-code); color: var(--secondaire); letter-spacing: 0.04em; text-transform: uppercase; }
+.boite-html { background: var(--fond); border: 1px solid var(--filet); border-radius: 10px; padding: 12px 14px; display: grid; gap: 4px; align-content: start; font-size: 0.92rem; }
+.boite-html.accent { border: 2px solid var(--recherche); }
+.boite-titre { font-weight: 700; font-size: 1.05rem; }
+.statut { font-size: 0.82rem; color: var(--secondaire); }
+.accent .statut { color: var(--recherche); font-weight: 600; }
+.pour-lecteur { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* Le jumeau : trois modules qui s'enchaînent, posés sur un même graphe */
+.modules { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 34px; }
+.modules > li { position: relative; }
+.modules > li + li::before { content: "→" / ""; position: absolute; left: -26px; top: 50%; transform: translateY(-50%); color: var(--secondaire); font-size: 1.2rem; }
+.module-tete { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+.graphe { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 16px; align-items: center; }
+.mini-reseau { display: block; width: 100%; max-width: 460px; height: auto; justify-self: end; }
+.arc { stroke: var(--secondaire); stroke-opacity: 0.45; stroke-width: 2; }
+.arc-ferme { stroke: var(--secondaire); stroke-width: 2; stroke-dasharray: 5 5; }
+.report { stroke: var(--recherche); stroke-width: 3.5; fill: none; stroke-linejoin: round; stroke-linecap: round; }
+.noeud { fill: var(--surface); stroke: var(--secondaire); stroke-width: 2; }
+.t-legende { font: 400 14px var(--police-texte); fill: var(--secondaire); }
+.t-croix { font: 700 20px var(--police-texte); fill: var(--texte); }
+
+/* Les frontières, d'ouest en est : une ligne de métro, horizontale sur un écran large, verticale sur un téléphone */
+.liste-frontieres { list-style: none; padding: 36px 0 0; margin-bottom: 12px; display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); position: relative; }
+.liste-frontieres::before { content: ""; position: absolute; left: calc(100% / 18); right: calc(100% / 18); top: 42px; height: 2px; background: color-mix(in oklab, var(--secondaire) 55%, transparent); }
+.liste-frontieres li { position: relative; display: grid; justify-items: center; gap: 8px; }
+.liste-frontieres li::before { content: ""; width: 14px; height: 14px; border-radius: 50%; background: var(--surface); border: 2px solid var(--secondaire); box-sizing: border-box; position: relative; z-index: 1; }
+.liste-frontieres li.accent::before { background: var(--recherche); border-color: var(--recherche); }
+.liste-frontieres .code { font: 500 0.75rem var(--police-code); color: var(--secondaire); }
+.liste-frontieres .accent .code { color: var(--texte); font-weight: 600; }
+.liste-frontieres .remarque { position: absolute; bottom: calc(100% + 4px); white-space: nowrap; font-size: 0.85rem; font-weight: 600; color: var(--recherche); }
+.liste-frontieres .vers-gauche .remarque { right: calc(50% - 7px); }
+.liste-frontieres .vers-droite .remarque { left: calc(50% - 7px); }
+
+/* Le calcul, écrit comme une fraction : des dollars sur des camions */
+.calcul { display: grid; grid-template-columns: minmax(0, 1.25fr) auto minmax(0, 1fr); gap: 18px; align-items: center; }
+.fraction { display: grid; gap: 10px; }
+.barre-fraction { height: 3px; border-radius: 2px; background: var(--texte); }
+.egal { font-size: 1.6rem; font-weight: 700; text-align: center; }
+
+/* La progression d'une classe, lue sur sa route */
+.progression { display: grid; gap: 18px; background: var(--surface); border: 1px solid var(--filet); border-top: 4px solid var(--couleur); border-radius: 12px; padding: 20px; }
+.compteur { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
+.compteur b { font-size: clamp(2.2rem, 5vw, 3rem); font-weight: 700; font-variant-numeric: tabular-nums; color: var(--couleur); line-height: 1; }
+.barre { height: 10px; border-radius: 999px; background: color-mix(in oklab, var(--texte) 8%, var(--surface)); overflow: hidden; }
+.barre span { display: block; height: 100%; width: 0; background: var(--couleur); border-radius: 999px; }
+.colonnes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.colonnes > div { display: grid; gap: 8px; align-content: start; }
+.liste-jours { list-style: none; padding: 0; display: grid; gap: 6px; }
+.liste-jours li { display: grid; grid-template-columns: 4.6em minmax(0, 1fr); gap: 8px; align-items: baseline; }
+.liste-jours .num { font: 500 0.82rem var(--police-code); color: var(--secondaire); }
+.vide { color: var(--secondaire); font-size: 0.95rem; }
+.avant { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.avant li { background: var(--surface); border: 1px solid var(--filet); border-radius: 12px; padding: 14px 16px; display: grid; gap: 6px; align-content: start; font-size: 0.95rem; }
+.avant .etat { font: 400 0.78rem var(--police-code); color: var(--secondaire); }
+
+footer { display: grid; gap: 8px; color: var(--secondaire); font-size: 0.9rem; border-top: 1px solid var(--filet); padding-top: 20px; margin-top: 16px; }
+
+@media (max-width: 720px) {
+  .colonnes, .points, .avant, .graphe, .calcul { grid-template-columns: minmax(0, 1fr); }
+  .modules { grid-template-columns: minmax(0, 1fr); gap: 30px; }
+  .modules > li + li::before { content: "↓" / ""; left: 50%; top: -26px; transform: translateX(-50%); }
+  .mini-reseau { justify-self: stretch; max-width: none; }
+  .liste-frontieres { grid-template-columns: minmax(0, 1fr); padding-top: 0; gap: 10px; }
+  .liste-frontieres::before { left: 6px; right: auto; top: 10px; bottom: 10px; width: 2px; height: auto; }
+  .liste-frontieres li { grid-template-columns: 14px auto minmax(0, 1fr); justify-items: start; align-items: center; gap: 12px; }
+  .liste-frontieres .remarque, .liste-frontieres .vers-gauche .remarque, .liste-frontieres .vers-droite .remarque { position: static; white-space: normal; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<main class="vitrine">
+  <header class="entete">
+    <div class="ligne-haut">
+      <p class="surtitre">Polytechnique Montréal · CIRANO</p>
+      <div class="langues" role="group" aria-label="Langue · Language">
+        <button type="button" data-choix-langue="fr" aria-pressed="true" lang="fr">FR</button>
+        <button type="button" data-choix-langue="en" aria-pressed="false" lang="en">EN</button>
+      </div>
+    </div>
+    <h1>Akram Bouznad</h1>
+    <p class="identite">
+      <span data-l="fr" lang="fr">Diplômé en génie industriel (CPI) · maîtrise recherche, profil science des données, à Polytechnique Montréal et au CIRANO</span>
+      <span data-l="en" lang="en">Industrial engineering graduate (CPI) · research master's, data science profile, at Polytechnique Montréal and CIRANO</span>
+    </p>
+    <p class="presentation" data-l="fr" lang="fr">Bienvenue à tous ! Je suis étudiant en science des données spatiales, finissant à la maîtrise recherche. Je m'intéresse à l'intégration de composantes d'IA ou d'inférence, aux deux niveaux de l'intégration, pour pouvoir faire de l'intégration verticale d'IA, et potentiellement utiliser mes connaissances dans le domaine du géospatial et des jumeaux numériques. Je veux détailler mon parcours et laisser des traces de mes avancements comme preuve, mais avant tout comme une nouvelle façon pédagogique d'étudier : en utilisant toutes les ressources à portée de main, et pour potentiellement aider d'autres personnes qui voudraient marcher sur mes pas.</p>
+    <p class="presentation" data-l="en" lang="en">Welcome, everyone! I'm a spatial data science student finishing a research master's. I'm interested in integrating AI or inference components, at both levels of integration, to be able to do vertical AI integration, and potentially to apply my knowledge to geospatial work and digital twins. I want to detail my path and leave traces of my progress as proof, but above all as a new, teaching-minded way of studying: using every resource at hand, and potentially helping others who would like to follow in my footsteps.</p>
+    <p class="liens-perso">
+      <a href="https://www.linkedin.com/in/akram-bouznad-68aa7b292/">LinkedIn ↗</a>
+      <a href="https://github.com/akrambouznad789-cyber"><span data-l="fr" lang="fr">GitHub, le côté technique ↗</span><span data-l="en" lang="en">GitHub, the technical side ↗</span></a>
+    </p>
+  </header>
+
+  <div class="onglets" role="tablist" aria-label="Projets · Projects">
+    <button type="button" role="tab" id="onglet-jumeau" aria-controls="panneau-jumeau" data-ancre="jumeau" aria-selected="true">
+      <span data-l="fr" lang="fr">Jumeau numérique</span><span data-l="en" lang="en">Digital twin</span>
+    </button>
+    <button type="button" role="tab" id="onglet-transports-canada" aria-controls="panneau-transports-canada" data-ancre="transports-canada" aria-selected="false" tabindex="-1">
+      <span data-l="fr" lang="fr">Transports Canada</span><span data-l="en" lang="en">Transport Canada</span>
+    </button>
+    <button type="button" role="tab" class="ia" id="onglet-cours-ia" aria-controls="panneau-cours-ia" data-ancre="cours-ia" aria-selected="false" tabindex="-1">
+      <span data-l="fr" lang="fr">Cours IA</span><span data-l="en" lang="en">AI class</span>
+    </button>
+    <button type="button" role="tab" class="inference" id="onglet-cours-inference" aria-controls="panneau-cours-inference" data-ancre="cours-inference" aria-selected="false" tabindex="-1">
+      <span data-l="fr" lang="fr">Cours Inférence</span><span data-l="en" lang="en">Inference class</span>
+    </button>
+  </div>
+
+  <!-- ============ Onglet 1 : le jumeau numérique ============ -->
+  <section class="panneau" role="tabpanel" id="panneau-jumeau" aria-labelledby="onglet-jumeau" tabindex="0">
+    <div class="titre">
+      <p class="surtitre"><span data-l="fr" lang="fr">Recherche · Polytechnique Montréal et CIRANO, avec Transports Canada et le MTMD</span><span data-l="en" lang="en">Research · Polytechnique Montréal and CIRANO, with Transport Canada and Quebec's Ministry of Transportation (MTMD)</span></p>
+      <h2><span data-l="fr" lang="fr">Jumeau numérique : la résilience du réseau routier québécois</span><span data-l="en" lang="en">Digital twin: the resilience of Quebec's road network</span></h2>
+      <p class="question"><span data-l="fr" lang="fr">Combien de camions circulent sur chaque grande liaison routière du Québec, quelle valeur de marchandises transportent-ils, et que se passe-t-il quand une liaison ferme ?</span><span data-l="en" lang="en">How many trucks travel on each major road link in Quebec, what value of goods do they carry, and what happens when a link closes?</span></p>
+    </div>
+
+    <p class="faits">
+      <span><b>207</b><span data-l="fr" lang="fr">nœuds</span><span data-l="en" lang="en">nodes</span></span>
+      <span><b>307</b><span data-l="fr" lang="fr">liaisons routières</span><span data-l="en" lang="en">road links</span></span>
+      <span><b data-l="fr" lang="fr">7&#8239;823</b><b data-l="en" lang="en">7,823</b><span data-l="fr" lang="fr">tronçons de comptage</span><span data-l="en" lang="en">count segments</span></span>
+      <span><b data-l="fr" lang="fr">99&#8239;%</b><b data-l="en" lang="en">99%</b><span data-l="fr" lang="fr">des liaisons avec leur trafic</span><span data-l="en" lang="en">of links with their traffic</span></span>
+    </p>
+
+    <figure class="schema">
+      <ol class="modules">
+        <li class="boite-html">
+          <p class="module-tete"><span class="etiquette">Module 1</span><span class="statut"><span data-l="fr" lang="fr">terminé</span><span data-l="en" lang="en">done</span></span></p>
+          <p class="boite-titre"><span data-l="fr" lang="fr">Le trafic</span><span data-l="en" lang="en">Traffic</span></p>
+          <p><span data-l="fr" lang="fr">combien de camions, par liaison</span><span data-l="en" lang="en">how many trucks, per link</span></p>
+        </li>
+        <li class="boite-html">
+          <p class="module-tete"><span class="etiquette">Module 2</span><span class="statut"><span data-l="fr" lang="fr">en cours</span><span data-l="en" lang="en">in progress</span></span></p>
+          <p class="boite-titre"><span data-l="fr" lang="fr">La valeur</span><span data-l="en" lang="en">Value</span></p>
+          <p><span data-l="fr" lang="fr">ce que les camions transportent</span><span data-l="en" lang="en">what the trucks carry</span></p>
+        </li>
+        <li class="boite-html accent">
+          <p class="module-tete"><span class="etiquette">Module 3</span><span class="statut"><span data-l="fr" lang="fr">résultats publiés</span><span data-l="en" lang="en">results published</span></span></p>
+          <p class="boite-titre"><span data-l="fr" lang="fr">Le jumeau</span><span data-l="en" lang="en">The twin</span></p>
+          <p><span data-l="fr" lang="fr">fermer une liaison, voir le report</span><span data-l="en" lang="en">close a link, see the detour</span></p>
+        </li>
+      </ol>
+      <div class="graphe boite-html">
+        <div>
+          <p class="etiquette"><span data-l="fr" lang="fr">Le graphe, socle des trois modules</span><span data-l="en" lang="en">The graph under all three modules</span></p>
+          <p class="boite-titre"><span data-l="fr" lang="fr">207 nœuds, 307 liaisons routières</span><span data-l="en" lang="en">207 nodes, 307 road links</span></p>
+          <p><span data-l="fr" lang="fr">Villes, carrefours et points frontière ; jusqu'à trois routes par liaison dans le jumeau.</span><span data-l="en" lang="en">Cities, junctions and border points; up to three routes per link in the twin.</span></p>
+        </div>
+        <svg class="mini-reseau" viewBox="0 0 420 145" role="img" aria-labelledby="mini-reseau-titre">
+          <title id="mini-reseau-titre">Un petit réseau : une liaison fermée, et le trafic qui se reporte par un détour. A small network: one closed link, and the traffic rerouted through a detour.</title>
+          <line class="arc" x1="30" y1="40" x2="120" y2="20"/>
+          <line class="arc" x1="120" y1="20" x2="210" y2="45"/>
+          <line class="arc-ferme" x1="210" y1="45" x2="310" y2="25"/>
+          <line class="arc" x1="310" y1="25" x2="375" y2="62"/>
+          <line class="arc" x1="30" y1="40" x2="90" y2="92"/>
+          <line class="arc" x1="90" y1="92" x2="195" y2="98"/>
+          <line class="arc" x1="195" y1="98" x2="295" y2="90"/>
+          <line class="arc" x1="295" y1="90" x2="375" y2="62"/>
+          <line class="arc" x1="120" y1="20" x2="90" y2="92"/>
+          <polyline class="report" points="210,45 195,98 295,90 310,25"/>
+          <text class="t-croix" x="260" y="42" text-anchor="middle">×</text>
+          <circle class="noeud" cx="30" cy="40" r="7"/><circle class="noeud" cx="120" cy="20" r="7"/>
+          <circle class="noeud" cx="210" cy="45" r="7"/><circle class="noeud" cx="310" cy="25" r="7"/>
+          <circle class="noeud" cx="375" cy="62" r="7"/><circle class="noeud" cx="90" cy="92" r="7"/>
+          <circle class="noeud" cx="195" cy="98" r="7"/><circle class="noeud" cx="295" cy="90" r="7"/>
+          <line class="arc-ferme" x1="10" y1="132" x2="40" y2="132"/>
+          <text class="t-legende" x="48" y="137" data-l="fr">liaison fermée</text><text class="t-legende" x="48" y="137" data-l="en">closed link</text>
+          <line class="report" x1="200" y1="132" x2="230" y2="132"/>
+          <text class="t-legende" x="238" y="137" data-l="fr">report du trafic</text><text class="t-legende" x="238" y="137" data-l="en">rerouted traffic</text>
+        </svg>
+      </div>
+      <figcaption><span data-l="fr" lang="fr">Chaque module s'appuie sur le précédent, et tous sur le même graphe. Le petit réseau illustre l'idée du jumeau ; la vraie carte est sur le site du projet.</span><span data-l="en" lang="en">Each module builds on the previous one, and all of them on the same graph. The small network illustrates the idea of the twin; the real map is on the project site.</span></figcaption>
+    </figure>
+
+    <ul class="points">
+      <li data-l="fr" lang="fr"><b>Module 1, terminé</b>Chaque liaison est tracée sur le vrai réseau routier et reçoit les comptages du MTQ situés sur son itinéraire. Les années manquantes sont comblées par interpolation, forêts aléatoires et stations voisines, avec une précision mesurée sur des données mises de côté : 304 liaisons sur 307 ont un trafic journalier.</li>
+      <li data-l="en" lang="en"><b>Module 1, done</b>Each link is traced on the real road network and receives the provincial traffic counts along its route. Missing years are filled by interpolation, random forests and neighbouring stations, with accuracy measured on held-out data: 304 of 307 links have a daily traffic value.</li>
+      <li data-l="fr" lang="fr"><b>Module 2, en cours</b>Une enquête en bordure de route (114&#8239;734 camions arrêtés, dont 36&#8239;879 rejoués sur le réseau) sert à estimer la valeur des marchandises sur chaque liaison. Les montants restent provisoires ; une carte interactive montre la méthode étape par étape.</li>
+      <li data-l="en" lang="en"><b>Module 2, in progress</b>A roadside survey (114,734 trucks stopped, 36,879 of them replayed on the network) is used to estimate the value of goods on each link. Dollar values are still provisional; an interactive map walks through the method step by step.</li>
+      <li data-l="fr" lang="fr"><b>Module 3, le jumeau</b>Un modèle de choix d'itinéraire, calé en PyTorch sur les comptages de 2025 et sur l'enquête, répartit les camions entre les routes. Validé sans fuite spatiale contre deux bases : il ne prédit pas mieux les débits que le routage simple, mais choisit mieux les routes, et c'est ce qui rend les reports simulables. Chaque liaison est fermée à tour de rôle pour classer les liaisons critiques.</li>
+      <li data-l="en" lang="en"><b>Module 3, the twin</b>A route-choice model, calibrated with PyTorch on 2025 truck counts and on the survey, splits trucks between routes. Validated without spatial leakage against two baselines: it does not predict counts better than simple routing, but it chooses routes better, which is what makes detours possible to simulate. Every link is closed in turn to rank the critical links.</li>
+      <li data-l="fr" lang="fr"><b>Emballé comme un produit</b>Paquet Python, 37 tests, intégration continue, suivi des essais dans MLflow, API FastAPI et image Docker testée par la CI. Destiné à l'équipe du jumeau numérique du CIRANO et aux analystes du MTMD et de Transports Canada.</li>
+      <li data-l="en" lang="en"><b>Packaged as a product</b>Python package, 37 tests, continuous integration, experiment tracking in MLflow, a FastAPI service and a Docker image tested in CI. Intended for CIRANO's digital twin team and for analysts at the MTMD and Transport Canada.</li>
+    </ul>
+
+    <ul class="pile" aria-label="Outils · Tools">
+      <li>Python</li><li>GeoPandas</li><li>scikit-learn</li><li>NetworkX</li><li>OSRM</li><li>PyTorch</li><li>MLflow</li><li>FastAPI</li><li>Docker</li><li>pytest</li><li>GitHub Actions</li><li>QGIS</li><li>MapLibre</li>
+    </ul>
+
+    <p class="actions">
+      <a class="bouton principal" href="https://akrambouznad789-cyber.github.io/projet-resilience-cirano/"><span data-l="fr" lang="fr">Le site du projet ↗</span><span data-l="en" lang="en">Project site ↗</span></a>
+      <a class="bouton" href="https://akrambouznad789-cyber.github.io/projet-resilience-cirano/docs/jumeau/"><span data-l="fr" lang="fr">Le jumeau en direct ↗</span><span data-l="en" lang="en">The live twin ↗</span></a>
+      <a class="bouton" href="https://akrambouznad789-cyber.github.io/projet-resilience-cirano/docs/demo/"><span data-l="fr" lang="fr">La version courte ↗</span><span data-l="en" lang="en">Short version ↗</span></a>
+      <a class="bouton" href="https://github.com/akrambouznad789-cyber/projet-resilience-cirano"><span data-l="fr" lang="fr">Le code ↗</span><span data-l="en" lang="en">Code ↗</span></a>
+    </p>
+  </section>
+
+  <!-- ============ Onglet 2 : Transports Canada ============ -->
+  <section class="panneau" role="tabpanel" id="panneau-transports-canada" aria-labelledby="onglet-transports-canada" tabindex="0" hidden>
+    <div class="titre">
+      <p class="surtitre"><span data-l="fr" lang="fr">Recherche · CIRANO · l'autre brique du jumeau numérique de transport</span><span data-l="en" lang="en">Research · CIRANO · the other building block of the transportation digital twin</span></p>
+      <h2><span data-l="fr" lang="fr">La valeur du camionnage entre les provinces</span><span data-l="en" lang="en">The value of interprovincial trucking</span></h2>
+      <p class="question"><span data-l="fr" lang="fr">Combien vaut, en moyenne, la marchandise d'un camion qui traverse une frontière entre deux provinces ?</span><span data-l="en" lang="en">On average, what are the goods worth in a truck that crosses a provincial border?</span></p>
+    </div>
+
+    <p class="faits">
+      <span><b>9</b><span data-l="fr" lang="fr">interfaces interprovinciales</span><span data-l="en" lang="en">interprovincial interfaces</span></span>
+      <span><b>66</b><span data-l="fr" lang="fr">segments routiers</span><span data-l="en" lang="en">road segments</span></span>
+      <span><b data-l="fr" lang="fr">2013 à 2017</b><b data-l="en" lang="en">2013 to 2017</b></span>
+      <span><b>5</b><span data-l="fr" lang="fr">requêtes SQL enchaînées</span><span data-l="en" lang="en">chained SQL queries</span></span>
+    </p>
+
+    <figure class="schema">
+      <p class="etiquette"><span data-l="fr" lang="fr">Les frontières, d'ouest en est</span><span data-l="en" lang="en">The borders, west to east</span></p>
+      <ol class="liste-frontieres">
+        <li><span class="code">BC_AB</span></li>
+        <li><span class="code">AB_SK</span></li>
+        <li><span class="code">SK_MB</span></li>
+        <li class="accent vers-gauche"><span class="code">MB_ON</span><span class="remarque"><span data-l="fr" lang="fr">la plus forte valeur par camion</span><span data-l="en" lang="en">highest value per truck</span></span></li>
+        <li class="accent vers-droite"><span class="code">ON_QC</span><span class="remarque"><span data-l="fr" lang="fr">la plus grande valeur échangée</span><span data-l="en" lang="en">largest traded value</span></span></li>
+        <li><span class="code">QC_NB</span></li>
+        <li><span class="code">NB_NS</span></li>
+        <li><span class="code">NB_PE</span></li>
+        <li><span class="code">NS_NL</span></li>
+      </ol>
+      <div class="calcul">
+        <div class="fraction">
+          <div class="boite-html">
+            <p class="etiquette"><span data-l="fr" lang="fr">Dollars par an</span><span data-l="en" lang="en">Dollars per year</span></p>
+            <p class="boite-titre"><span data-l="fr" lang="fr">Flux commerciaux par camion</span><span data-l="en" lang="en">Trade flows by truck</span></p>
+            <p><span data-l="fr" lang="fr">Statistique Canada, tableau 23-10-0142</span><span data-l="en" lang="en">Statistics Canada, table 23-10-0142</span></p>
+          </div>
+          <p class="barre-fraction"><span class="pour-lecteur" data-l="fr" lang="fr">divisés par</span><span class="pour-lecteur" data-l="en" lang="en">divided by</span></p>
+          <div class="boite-html">
+            <p class="etiquette"><span data-l="fr" lang="fr">Camions par an</span><span data-l="en" lang="en">Trucks per year</span></p>
+            <p class="boite-titre"><span data-l="fr" lang="fr">Comptages de camions (DJMA)</span><span data-l="en" lang="en">Truck counts (AADT)</span></p>
+            <p><span data-l="fr" lang="fr">aux frontières, × 365 jours</span><span data-l="en" lang="en">at the borders, × 365 days</span></p>
+          </div>
+        </div>
+        <p class="egal">=</p>
+        <div class="boite-html accent">
+          <p class="etiquette"><span data-l="fr" lang="fr">Résultat</span><span data-l="en" lang="en">Result</span></p>
+          <p class="boite-titre"><span data-l="fr" lang="fr">Valeur moyenne par camion</span><span data-l="en" lang="en">Average value per truck</span></p>
+          <p><span data-l="fr" lang="fr">par interface et par année</span><span data-l="en" lang="en">per interface and per year</span></p>
+        </div>
+      </div>
+      <figcaption><span data-l="fr" lang="fr">La valeur annuelle des échanges par camion, divisée par le nombre de camions qui traversent la même frontière.</span><span data-l="en" lang="en">The yearly value of trade by truck, divided by the number of trucks crossing the same border.</span></figcaption>
+    </figure>
+
+    <ul class="points">
+      <li data-l="fr" lang="fr"><b>L'idée</b>Un poste de comptage dit combien de camions traversent une frontière ; une table de Statistique Canada dit quelle valeur de marchandises la traverse par camion. Mises en correspondance au niveau de l'interface, les deux sources donnent la valeur moyenne par camion.</li>
+      <li data-l="en" lang="en"><b>The idea</b>A count station tells how many trucks cross a border; a Statistics Canada table tells what value of goods crosses it by truck. Matched at the level of the interface, the two sources give the average value per truck.</li>
+      <li data-l="fr" lang="fr"><b>La base de données</b>Une base Microsoft Access de 5 tables, avec leurs clés, et 5 requêtes SQL enchaînées : du comptage brut à la valeur par camion.</li>
+      <li data-l="en" lang="en"><b>The database</b>A Microsoft Access database of 5 keyed tables and 5 chained SQL queries: from the raw count to the value per truck.</li>
+      <li data-l="fr" lang="fr"><b>La fiabilité, visible</b>Chaque comptage est codé réel, calculé ou estimé, pour lire la qualité des données d'une frontière à l'autre.</li>
+      <li data-l="en" lang="en"><b>Reliability, made visible</b>Each count is coded as real, calculated or estimated, so data quality can be read border by border.</li>
+      <li data-l="fr" lang="fr"><b>Ce qui ressort</b>La frontière Ontario–Québec domine de loin la valeur échangée ; la frontière Manitoba–Ontario porte la valeur par camion la plus élevée, mais sur des comptages surtout estimés.</li>
+      <li data-l="en" lang="en"><b>What stands out</b>The Ontario–Quebec border dominates traded value by far; the Manitoba–Ontario border carries the highest value per truck, though on mostly estimated counts.</li>
+    </ul>
+
+    <p data-l="fr" lang="fr">C'est l'une des deux briques du jumeau numérique de transport mené au CIRANO ; l'autre est le réseau routier québécois, dans l'onglet <a href="#jumeau">Jumeau numérique</a>.</p>
+    <p data-l="en" lang="en">This is one of the two building blocks of the transportation digital twin at CIRANO; the other is Quebec's road network, in the <a href="#jumeau">Digital twin</a> tab.</p>
+
+    <ul class="pile" aria-label="Outils · Tools">
+      <li>R</li><li>ggplot2</li><li>SQL</li><li>Microsoft Access</li>
+    </ul>
+
+    <p class="actions">
+      <a class="bouton principal" href="https://github.com/akrambouznad789-cyber/projet-interfaces-cirano"><span data-l="fr" lang="fr">Le code et la méthode ↗</span><span data-l="en" lang="en">Code and method ↗</span></a>
+    </p>
+  </section>
+
+  <!-- ============ Onglet 3 : la classe IA ============ -->
+  <section class="panneau ia" role="tabpanel" id="panneau-cours-ia" aria-labelledby="onglet-cours-ia" tabindex="0" hidden>
+    <div class="titre">
+      <p class="surtitre"><span data-l="fr" lang="fr">Formation intensive · 9 phases · 140 jours</span><span data-l="en" lang="en">Intensive class · 9 phases · 140 days</span></p>
+      <h2>Intensive AI Engineering Class</h2>
+      <p class="question"><span data-l="fr" lang="fr">Construire avec des modèles : des données jusqu'à un modèle de langage ouvert, affiné et mis en service en local. La théorie d'abord, une page par jour, un projet tous les 7 à 10 jours.</span><span data-l="en" lang="en">Building with models: from data to an open language model, fine-tuned and served locally. Theory first, one page a day, a project every 7 to 10 days.</span></p>
+    </div>
+
+    <div class="progression" data-classe="ia" aria-live="polite">
+      <p class="vide"><span data-l="fr" lang="fr">Lecture de la progression…</span><span data-l="en" lang="en">Reading progress…</span></p>
+    </div>
+
+    <h3><span data-l="fr" lang="fr">Avant la classe</span><span data-l="en" lang="en">Before the class</span></h3>
+    <ul class="avant">
+      <li>
+        <p class="etat"><span data-l="fr" lang="fr">P1 · publié</span><span data-l="en" lang="en">P1 · published</span></p>
+        <h3><a href="https://github.com/akrambouznad789-cyber/roadmap-ia/tree/main/projets/P1-boosting-validation"><span data-l="fr" lang="fr">Boosting, validation et fuites</span><span data-l="en" lang="en">Boosting, validation and leakage</span></a></h3>
+        <p data-l="fr" lang="fr">Les retards de livraison (DataCo, 180&#8239;519 lignes). Fuite détectée et retirée ; 72,2&#8239;% d'exactitude et AUC de 0,774 sur le test.</p>
+        <p data-l="en" lang="en">Late deliveries (DataCo, 180,519 rows). Leak detected and removed; 72.2% accuracy and an AUC of 0.774 on the test set.</p>
+      </li>
+      <li>
+        <p class="etat"><span data-l="fr" lang="fr">P2 · publié</span><span data-l="en" lang="en">P2 · published</span></p>
+        <h3><a href="https://github.com/akrambouznad789-cyber/roadmap-ia/tree/main/projets/P2-clustering-did"><span data-l="fr" lang="fr">Clustering et différence de différences</span><span data-l="en" lang="en">Clustering and difference-in-differences</span></a></h3>
+        <p data-l="fr" lang="fr">Le vélo à Montréal. Trois profils de stations BIXI ; effet du REV Saint-Denis sur la piste Brébeuf : de −38&#8239;% à −64&#8239;% de passages.</p>
+        <p data-l="en" lang="en">Cycling in Montreal. Three profiles of BIXI stations; effect of the Saint-Denis REV on the Brébeuf bike path: from −38% to −64% of trips.</p>
+      </li>
+      <li>
+        <p class="etat"><span data-l="fr" lang="fr">P3 · publié</span><span data-l="en" lang="en">P3 · published</span></p>
+        <h3><a href="https://github.com/akrambouznad789-cyber/roadmap-ia/tree/main/projets/P3-pytorch-plongements"><span data-l="fr" lang="fr">Réseau PyTorch et plongements</span><span data-l="en" lang="en">PyTorch network and embeddings</span></a></h3>
+        <p data-l="fr" lang="fr">La durée des trajets BIXI. Le boosting reste le plus précis (3,28 min d'erreur sur le test) ; le réseau suit à 3,34 min, 4 fois plus léger. Sans la distance, ses plongements redessinent en partie la carte de Montréal.</p>
+        <p data-l="en" lang="en">BIXI trip durations. Gradient boosting stays the most accurate (3.28 min of error on the test set); the network follows at 3.34 min and is 4 times lighter. Without the distance, its embeddings partly redraw the map of Montreal.</p>
+      </li>
+      <li>
+        <p class="etat"><span data-l="fr" lang="fr">P4 · en cours</span><span data-l="en" lang="en">P4 · in progress</span></p>
+        <h3><span data-l="fr" lang="fr">Tokenisation BPE et mini-Transformer</span><span data-l="en" lang="en">BPE tokenization and a mini-Transformer</span></h3>
+        <p data-l="fr" lang="fr">Il se termine pendant la phase 3 de la classe, une fois l'attention vue en théorie.</p>
+        <p data-l="en" lang="en">It is completed during phase 3 of the class, once attention has been covered in theory.</p>
+      </li>
+    </ul>
+
+    <p class="actions">
+      <a class="bouton principal" href="https://akrambouznad789-cyber.github.io/intensive-ai-engineering-class/"><span data-l="fr" lang="fr">La route des 140 jours ↗</span><span data-l="en" lang="en">The 140-day route ↗</span></a>
+      <a class="bouton" href="https://akrambouznad789-cyber.github.io/roadmap-ia/"><span data-l="fr" lang="fr">La carte des deux classes ↗</span><span data-l="en" lang="en">Map of both classes ↗</span></a>
+      <a class="bouton" href="https://github.com/akrambouznad789-cyber/intensive-ai-engineering-class"><span data-l="fr" lang="fr">Le code ↗</span><span data-l="en" lang="en">Code ↗</span></a>
+    </p>
+  </section>
+
+  <!-- ============ Onglet 4 : la classe Inférence ============ -->
+  <section class="panneau inference" role="tabpanel" id="panneau-cours-inference" aria-labelledby="onglet-cours-inference" tabindex="0" hidden>
+    <div class="titre">
+      <p class="surtitre"><span data-l="fr" lang="fr">Formation intensive · 6 phases · 140 jours</span><span data-l="en" lang="en">Intensive class · 6 phases · 140 days</span></p>
+      <h2>Intensive Inference Engineering Class</h2>
+      <p class="question"><span data-l="fr" lang="fr">Faire tourner des modèles sur sa propre machine : mémoire, quantification, service, experts, jusqu'à une appliance privée mesurée avant et après. Un lab tous les 5 à 10 jours.</span><span data-l="en" lang="en">Running models on your own hardware: memory, quantization, serving, mixture of experts, up to a private appliance measured before and after. A lab every 5 to 10 days.</span></p>
+    </div>
+
+    <div class="progression" data-classe="inference" aria-live="polite">
+      <p class="vide"><span data-l="fr" lang="fr">Lecture de la progression…</span><span data-l="en" lang="en">Reading progress…</span></p>
+    </div>
+
+    <p class="actions">
+      <a class="bouton principal" href="https://akrambouznad789-cyber.github.io/intensive-inference-engineering-class/"><span data-l="fr" lang="fr">La route des 140 jours ↗</span><span data-l="en" lang="en">The 140-day route ↗</span></a>
+      <a class="bouton" href="https://akrambouznad789-cyber.github.io/roadmap-ia/"><span data-l="fr" lang="fr">La carte des deux classes ↗</span><span data-l="en" lang="en">Map of both classes ↗</span></a>
+      <a class="bouton" href="https://github.com/akrambouznad789-cyber/intensive-inference-engineering-class"><span data-l="fr" lang="fr">Le code ↗</span><span data-l="en" lang="en">Code ↗</span></a>
+    </p>
+  </section>
+
+  <footer>
+    <p data-l="fr" lang="fr">Chaque onglet résume un projet ; le détail, le code et les données publiques sont dans ses dépôts, sur <a href="https://github.com/akrambouznad789-cyber">GitHub</a>.</p>
+    <p data-l="en" lang="en">Each tab summarizes a project; the details, code and public data are in its repositories, on <a href="https://github.com/akrambouznad789-cyber">GitHub</a>.</p>
+    <p data-l="fr" lang="fr">Mise en page et textes de cette page : l'assistant IA, à partir des projets publiés. Projets, code et mots : Akram.</p>
+    <p data-l="en" lang="en">Layout and text of this page: the AI assistant, drawn from the published projects. Projects, code and words: Akram; the English version of his introduction was translated by the AI assistant.</p>
+  </footer>
+</main>
+
+<script>
+  // ---------- Les deux langues ----------
+  const CLE_LANGUE = "vitrine-langue";
+  const LANGUES = ["fr", "en"];
+
+  function langueDeDepart() {
+    try {
+      const memorisee = localStorage.getItem(CLE_LANGUE);
+      if (LANGUES.includes(memorisee)) return memorisee;
+    } catch (erreur) { /* stockage bloqué : on suit le navigateur */ }
+    return (navigator.language || "fr").toLowerCase().startsWith("fr") ? "fr" : "en";
+  }
+
+  function choisirLangue(langue) {
+    document.documentElement.dataset.langue = langue;
+    document.documentElement.lang = langue;
+    for (const bouton of document.querySelectorAll("[data-choix-langue]")) {
+      bouton.setAttribute("aria-pressed", String(bouton.dataset.choixLangue === langue));
+    }
+    try { localStorage.setItem(CLE_LANGUE, langue); } catch (erreur) { /* le choix vaut pour cette visite */ }
+  }
+
+  for (const bouton of document.querySelectorAll("[data-choix-langue]")) {
+    bouton.addEventListener("click", () => choisirLangue(bouton.dataset.choixLangue));
+  }
+  choisirLangue(langueDeDepart());
+
+  // ---------- Les onglets : un clic, les flèches du clavier, ou l'ancre de l'adresse (#jumeau, #cours-ia…) ----------
+  const onglets = [...document.querySelectorAll('[role="tab"]')];
+
+  function ouvrirOnglet(onglet, { donnerLeFocus = false, ecrireAncre = true } = {}) {
+    for (const autre of onglets) {
+      const estChoisi = autre === onglet;
+      autre.setAttribute("aria-selected", String(estChoisi));
+      autre.tabIndex = estChoisi ? 0 : -1;
+      document.getElementById(autre.getAttribute("aria-controls")).hidden = !estChoisi;
+    }
+    if (donnerLeFocus) onglet.focus();
+    if (ecrireAncre) history.replaceState(null, "", `#${onglet.dataset.ancre}`);
+  }
+
+  function ongletDeLAncre() {
+    const ancre = decodeURIComponent(location.hash.slice(1));
+    return onglets.find((onglet) => onglet.dataset.ancre === ancre);
+  }
+
+  for (const onglet of onglets) {
+    onglet.addEventListener("click", () => ouvrirOnglet(onglet));
+    onglet.addEventListener("keydown", (evenement) => {
+      const position = onglets.indexOf(onglet);
+      const cibles = {
+        ArrowRight: onglets[(position + 1) % onglets.length],
+        ArrowLeft: onglets[(position - 1 + onglets.length) % onglets.length],
+        Home: onglets[0],
+        End: onglets[onglets.length - 1],
+      };
+      const cible = cibles[evenement.key];
+      if (!cible) return;
+      evenement.preventDefault();
+      ouvrirOnglet(cible, { donnerLeFocus: true });
+    });
+  }
+  // Un lien interne (#jumeau) dans un panneau ouvre l'onglet au lieu de défiler vers rien.
+  window.addEventListener("hashchange", () => {
+    const onglet = ongletDeLAncre();
+    if (onglet) ouvrirOnglet(onglet, { ecrireAncre: false });
+  });
+  ouvrirOnglet(ongletDeLAncre() || onglets[0], { ecrireAncre: false });
+
+  // ---------- La progression de chaque classe, lue sur sa route publiée ----------
+  // Chaque route garde deux blocs JSON : ses jours publiés et ses phases. La vitrine les lit tels quels :
+  // rien à mettre à jour ici quand un jour est publié. Les routes sont sur le même domaine (github.io).
+  const NOMBRE_DE_JOURS = 140;
+  const CLASSES = {
+    ia: {
+      chemin: "/intensive-ai-engineering-class/",
+      adresse: "https://akrambouznad789-cyber.github.io/intensive-ai-engineering-class/",
+      langueDesTitres: "en",
+      idJours: "jours-publies", idPhases: "phases-de-la-classe",
+      cles: { numero: "numero", titre: "titre", nom: "nom", debut: "debut", fin: "fin", projets: "projets" },
+      cheminDuJour: (numero) => `jours/jour-${String(numero).padStart(3, "0")}/`,
+      motProjet: { fr: ["projet", "projets"], en: ["project", "projects"] },
+    },
+    inference: {
+      chemin: "/intensive-inference-engineering-class/",
+      adresse: "https://akrambouznad789-cyber.github.io/intensive-inference-engineering-class/",
+      langueDesTitres: "en",
+      idJours: "published-days", idPhases: "phases-of-the-class",
+      cles: { numero: "number", titre: "title", nom: "name", debut: "first", fin: "last", projets: "labs" },
+      cheminDuJour: (numero) => `days/day-${String(numero).padStart(3, "0")}/`,
+      motProjet: { fr: ["lab", "labs"], en: ["lab", "labs"] },
+    },
+  };
+
+  function exigerUnEntier(valeur, description) {
+    if (!Number.isInteger(valeur)) throw new Error(`${description} n'est pas un entier : ${JSON.stringify(valeur)}`);
+    return valeur;
+  }
+
+  async function lireLaRoute(classe) {
+    const reponse = await fetch(classe.chemin, { cache: "no-cache" });
+    if (!reponse.ok) throw new Error(`${classe.chemin} : HTTP ${reponse.status}`);
+    const page = new DOMParser().parseFromString(await reponse.text(), "text/html");
+    const lireLeBloc = (id) => {
+      const bloc = page.getElementById(id);
+      if (!bloc) throw new Error(`bloc #${id} absent de ${classe.chemin}`);
+      const donnees = JSON.parse(bloc.textContent);
+      if (!Array.isArray(donnees)) throw new Error(`bloc #${id} : une liste était attendue`);
+      return donnees;
+    };
+    const k = classe.cles;
+    const jours = lireLeBloc(classe.idJours).map((jour) => ({
+      numero: exigerUnEntier(jour[k.numero], "numéro de jour"),
+      titre: String(jour[k.titre] ?? ""),
+    }));
+    const phases = lireLeBloc(classe.idPhases).map((phase) => ({
+      numero: exigerUnEntier(phase[k.numero], "numéro de phase"),
+      nom: String(phase[k.nom] ?? ""),
+      debut: exigerUnEntier(phase[k.debut], "début de phase"),
+      fin: exigerUnEntier(phase[k.fin], "fin de phase"),
+      projets: (phase[k.projets] ?? []).map((numero) => exigerUnEntier(numero, "jour de projet")),
+    }));
+    return { jours, phases };
+  }
+
+  // Petits constructeurs d'éléments
+  function element(balise, attributs = {}, ...enfants) {
+    const noeud = document.createElement(balise);
+    for (const [nom, valeur] of Object.entries(attributs)) noeud.setAttribute(nom, valeur);
+    noeud.append(...enfants);
+    return noeud;
+  }
+  const enFrancais = (texte) => element("span", { "data-l": "fr", lang: "fr" }, texte);
+  const enAnglais = (texte) => element("span", { "data-l": "en", lang: "en" }, texte);
+  const enDeuxLangues = (francais, anglais) => [enFrancais(francais), enAnglais(anglais)];
+
+  function listeDeJours(classe, jours) {
+    return element("ul", { class: "liste-jours" }, ...jours.map((jour) => element("li", {},
+      element("span", { class: "num" }, ...enDeuxLangues(`Jour ${jour.numero}`, `Day ${jour.numero}`)),
+      element("a", { href: classe.adresse + classe.cheminDuJour(jour.numero), lang: classe.langueDesTitres }, jour.titre),
+    )));
+  }
+
+  function afficherLaProgression(conteneur, classe, { jours, phases }) {
+    const joursTries = [...jours].sort((a, b) => a.numero - b.numero);
+    const dernierJour = joursTries.length ? joursTries[joursTries.length - 1].numero : 0;
+    const joursDeProjet = new Set(phases.flatMap((phase) => phase.projets));
+    const projetsPublies = joursTries.filter((jour) => joursDeProjet.has(jour.numero));
+    const prochainProjet = [...joursDeProjet].filter((numero) => numero > dernierJour).sort((a, b) => a - b)[0];
+    const jourEnCours = Math.min(dernierJour + 1, NOMBRE_DE_JOURS);
+    const phaseEnCours = phases.find((phase) => phase.debut <= jourEnCours && jourEnCours <= phase.fin);
+    const [projetFr, projetsFr] = classe.motProjet.fr;
+    const [projetEn, projetsEn] = classe.motProjet.en;
+
+    const barre = element("div", { class: "barre", role: "img",
+      "aria-label": `${joursTries.length} / ${NOMBRE_DE_JOURS}` }, element("span"));
+    barre.firstChild.style.width = `${(dernierJour / NOMBRE_DE_JOURS) * 100}%`;
+
+    const lignePhase = phaseEnCours
+      ? element("p", {},
+          ...enDeuxLangues(`Phase ${phaseEnCours.numero} sur ${phases.length} : `, `Phase ${phaseEnCours.numero} of ${phases.length}: `),
+          element("b", { lang: classe.langueDesTitres }, phaseEnCours.nom))
+      : "";
+    const ligneProchain = prochainProjet
+      ? element("p", { class: "vide" }, ...enDeuxLangues(`Prochain ${projetFr} : jour ${prochainProjet}.`, `Next ${projetEn}: day ${prochainProjet}.`))
+      : "";
+
+    const colonneProjets = element("div", {},
+      element("h3", {}, ...enDeuxLangues(`${projetsFr[0].toUpperCase()}${projetsFr.slice(1)} publiés`, `Published ${projetsEn}`)),
+      projetsPublies.length
+        ? listeDeJours(classe, projetsPublies)
+        : element("p", { class: "vide" }, ...enDeuxLangues(`Aucun ${projetFr} publié pour l'instant.`, `No ${projetEn} published yet.`)),
+      ligneProchain,
+    );
+    const colonneDerniers = element("div", {},
+      element("h3", {}, ...enDeuxLangues("Derniers jours publiés", "Latest published days")),
+      joursTries.length
+        ? listeDeJours(classe, joursTries.slice(-3).reverse())
+        : element("p", { class: "vide" }, ...enDeuxLangues("Le Jour 1 arrive.", "Day 1 is coming.")),
+    );
+
+    conteneur.replaceChildren(
+      element("div", { class: "compteur" },
+        element("b", {}, String(joursTries.length)),
+        ...enDeuxLangues(
+          `${joursTries.length > 1 ? "jours publiés" : "jour publié"} sur ${NOMBRE_DE_JOURS}`,
+          `${joursTries.length === 1 ? "day" : "days"} published out of ${NOMBRE_DE_JOURS}`)),
+      barre,
+      lignePhase,
+      element("div", { class: "colonnes" }, colonneProjets, colonneDerniers),
+    );
+  }
+
+  function afficherLeRepli(conteneur, classe) {
+    conteneur.replaceChildren(element("p", {},
+      ...enDeuxLangues("La progression se lit sur ", "Progress is shown on "),
+      element("a", { href: classe.adresse }, ...enDeuxLangues("la route de la classe ↗", "the class route ↗")),
+    ));
+  }
+
+  for (const conteneur of document.querySelectorAll(".progression[data-classe]")) {
+    const classe = CLASSES[conteneur.dataset.classe];
+    lireLaRoute(classe)
+      .then((donnees) => afficherLaProgression(conteneur, classe, donnees))
+      .catch((erreur) => {
+        console.error(`Progression de ${classe.chemin} illisible :`, erreur);
+        afficherLeRepli(conteneur, classe);
+      });
+  }
+</script>
+</body>
+</html>
